@@ -76,7 +76,6 @@ button.danger{background:#fff1f0;color:var(--red);border:1px solid #f0c9c6;borde
 .big{font-size:24px;line-height:1.45}
 .big small{display:block;font-size:15px;color:var(--muted);margin-bottom:14px}
 .alert{background:var(--redbg,#fff1f0);border:2px solid var(--red,#a93232);border-radius:12px;padding:12px;margin:10px 0}
-.frs{display:block;color:var(--muted);font-size:13px;font-style:italic;font-weight:400}
 .choice{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:10px;margin:6px 0;font-weight:400}
 .choice input{width:auto}
 </style>
@@ -111,23 +110,19 @@ button.danger{background:#fff1f0;color:var(--red);border:1px solid #f0c9c6;borde
 </header>
 
 <nav class="tabs" role="tablist">
-  <button class="tab active" data-tab="phrase" data-i18n="tab.phrase">Phrase médecin</button>
-  <button class="tab" data-tab="traduire" data-i18n="tab.translate">Traducteur</button>
+  <button class="tab active" data-tab="comm" data-i18n="tab.phrase">Phrase médecin</button>
   <button class="tab" data-tab="mtc" data-i18n="tab.mtc">MTC</button>
-  <button class="tab" data-tab="dossier" data-i18n="tab.file">Dossier PDF</button>
   <button class="tab" data-tab="aide" data-i18n="tab.help">Aide & urgences</button>
 </nav>
 <main>
 
-
-  <p class="footer" data-i18n="home.footer">Medical Traveler informs and guides. It does not diagnose, prescribe or replace emergency services.</p>
-</section>
 
 <section id="comm" class="panel active">
   <div class="hero">
     <p class="eyebrow" data-i18n="phrase.eyebrow">Communication</p>
     <h1 data-i18n="phrase.title">Phrase pour le médecin</h1>
     <p class="notice" data-i18n="phrase.notice">Répondez aux questions utiles, puis obtenez une phrase claire dans les deux langues, l'une sous l'autre.</p>
+    <p class="notice" data-i18n="phrase.mergedNotice">Les questions sur la douleur, les symptômes, les antécédents, les allergies et les traitements sont regroupées ici. Votre résumé bilingue est prêt à être montré au professionnel de santé.</p>
   </div>
 
   <!-- Langues partagées par les 3 outils -->
@@ -165,76 +160,6 @@ button.danger{background:#fff1f0;color:var(--red);border:1px solid #f0c9c6;borde
     <div id="phraseResultat"></div>
   </div>
 
-  <!-- 2. Traducteur -->
-  <div class="card">
-    <h2 data-i18n="tr.title">Translator</h2>
-    <div id="trQuota" class="result-box"></div>
-    <label for="srcLang" data-i18n="tr.src">Ma langue</label>
-    <select id="srcLang"></select>
-    <label for="dstLang" data-i18n="tr.dst">Langue souhaitée</label>
-    <select id="dstLang"></select>
-    <label for="sourceText" data-i18n="tr.text">Texte à traduire</label>
-    <textarea id="sourceText" rows="4" data-i18n-placeholder="tr.inputPlaceholder" placeholder="Write or dictate your sentence"></textarea>
-    <div class="grid">
-      <button id="translateButton" class="primary" data-i18n="tr.translate">Traduire</button>
-      <button id="speakSource" class="secondary" data-i18n="tr.speakSrc">🔊 Écouter ma phrase</button>
-      <button id="speakResult" class="secondary" data-i18n="tr.speakDst">🔊 Écouter la traduction</button>
-      <button id="copyTranslation" class="secondary" data-i18n="tr.copy">Copier la traduction</button>
-    </div>
-    <div id="translationResult" class="result-box"><p class="notice" data-i18n="tr.placeholder">La traduction apparaîtra ici.</p></div>
-    <p class="notice" data-i18n="tr.warning">La traduction automatique peut contenir des erreurs. En cas d'urgence, appelez directement les secours.</p>
-  </div>
-
-  <!-- 3. Dossier PDF -->
-  <div class="card">
-    <h2 data-i18n="file.title">Consultation file</h2>
-    <p class="notice" data-i18n="file.notice">Créez un dossier bilingue à télécharger et à montrer à un professionnel de santé.</p>
-    <h3 data-i18n="file.q1">1. Où avez-vous mal ?</h3>
-    <div class="choice-grid" id="painRegions">
-      <label class="choice"><input type="checkbox" value="Tête"><span data-i18n="zone.head">Tête</span></label>
-      <label class="choice"><input type="checkbox" value="Cou / nuque"><span data-i18n="zone.neck">Cou / nuque</span></label>
-      <label class="choice"><input type="checkbox" value="Poitrine"><span data-i18n="zone.chest">Poitrine</span></label>
-      <label class="choice"><input type="checkbox" value="Ventre"><span data-i18n="zone.belly">Ventre</span></label>
-      <label class="choice"><input type="checkbox" value="Dos"><span data-i18n="zone.back">Dos</span></label>
-      <label class="choice"><input type="checkbox" value="Bras / main"><span data-i18n="zone.arm">Bras / main</span></label>
-      <label class="choice"><input type="checkbox" value="Jambe / pied"><span data-i18n="zone.leg">Jambe / pied</span></label>
-      <label class="choice"><input type="checkbox" value="Autre"><span data-i18n="zone.other">Autre</span></label>
-    </div>
-    <label for="painIntensity" data-i18n="file.intensity">Intensité de 0 à 10</label>
-    <select id="painIntensity"><option value="">—</option></select>
-    <label for="painDuration" data-i18n="file.duration">Depuis quand ?</label>
-    <select id="painDuration">
-      <option value="">—</option>
-      <option value="Quelques minutes" data-fr="Quelques minutes">Quelques minutes</option>
-      <option value="Quelques heures" data-fr="Quelques heures">Quelques heures</option>
-      <option value="Depuis hier" data-fr="Depuis hier">Depuis hier</option>
-      <option value="Quelques jours" data-fr="Quelques jours">Quelques jours</option>
-      <option value="Plusieurs semaines" data-fr="Plusieurs semaines">Plusieurs semaines</option>
-      <option value="Plusieurs mois" data-fr="Plusieurs mois">Plusieurs mois</option>
-    </select>
-    <label for="painType" data-i18n="file.type">Type de douleur</label>
-    <select id="painType">
-      <option value="">—</option>
-      <option value="Brûlure" data-fr="Brûlure">Brûlure</option>
-      <option value="Piqûre / douleur aiguë" data-fr="Piqûre / douleur aiguë">Piqûre / douleur aiguë</option>
-      <option value="Battement / pulsation" data-fr="Battement / pulsation">Battement / pulsation</option>
-      <option value="Pression / serrement" data-fr="Pression / serrement">Pression / serrement</option>
-      <option value="Tiraillement" data-fr="Tiraillement">Tiraillement</option>
-      <option value="Engourdissement" data-fr="Engourdissement">Engourdissement</option>
-      <option value="Autre" data-fr="Autre">Autre</option>
-    </select>
-    <label for="painWords" data-i18n="file.words">Vos mots exacts</label>
-    <textarea id="painWords" data-i18n-placeholder="file.wordsPlaceholder" placeholder="Describe it in your own words"></textarea>
-    <button id="makePainPdf" class="primary full" data-i18n="file.make">Créer et télécharger le dossier PDF</button>
-    <div id="painPdfStatus" class="notice"></div>
-    <div id="commentBox" hidden>
-      <p class="notice" data-i18n="file.commentText">Votre PDF est téléchargé. Vous pouvez noter et commenter cette consultation.</p>
-      <div class="grid">
-        <button id="btnRate" class="secondary" data-i18n="file.rate">⭐ Noter</button>
-        <button id="btnComment" class="secondary" data-i18n="file.comment">💬 Commenter</button>
-      </div>
-    </div>
-  </div>
 </section>
 
 
@@ -348,7 +273,7 @@ fr:{
  "tile.phrase":"Phrase médecin","tile.phraseSub":"Expliquer ma situation","tile.translate":"Traducteur","tile.translateSub":"Écrire, dicter, écouter",
  "tile.mtc":"MTC explorative","tile.mtcSub":"Repères traditionnels","tile.file":"Dossier PDF","tile.fileSub":"Préparer une consultation",
  "tile.help":"Aide & urgences","tile.helpSub":"Pharmacie, médecin, hôpital","tile.unlock":"Débloquer le pack 5 €","tile.unlockSub":"Cadre herbo + fiches + analyse",
- "phrase.eyebrow":"Communication","phrase.title":"Phrase pour le médecin","phrase.notice":"Répondez aux questions utiles, puis obtenez une phrase claire dans les deux langues, l'une sous l'autre.",
+ "phrase.eyebrow":"Communication","phrase.title":"Phrase pour le médecin","phrase.notice":"Répondez aux questions utiles, puis obtenez une phrase claire dans les deux langues, l'une sous l'autre.","phrase.mergedNotice":"Les questions sur la douleur, les symptômes, les antécédents, les allergies et les traitements sont regroupées ici. Votre résumé bilingue est prêt à être montré au professionnel de santé.",
    "phrase.patientLang":"Ma langue","phrase.doctorLang":"Langue du médecin","phrase.languageHint":"Choisissez la langue du patient et celle du professionnel de santé.","phrase.free":"Question personnelle (facultatif, une par ligne)","phrase.freePlaceholder":"Ex. : Depuis quand avez-vous cette toux ?",
   "tr.inputPlaceholder":"Écrivez ou dictez votre phrase","file.wordsPlaceholder":"Décrivez avec vos propres mots","help.placePlaceholder":"Ex. Saint-Étienne",
  "phrase.create":"Créer ma phrase","phrase.speakPatient":"🔊 Écouter ma langue","phrase.speakDoctor":"🔊 Écouter la traduction",
@@ -401,7 +326,7 @@ en:{
  "tile.phrase":"Doctor phrase","tile.phraseSub":"Explain my situation","tile.translate":"Translator","tile.translateSub":"Write, dictate, listen",
  "tile.mtc":"Explore TCM","tile.mtcSub":"Traditional landmarks","tile.file":"PDF file","tile.fileSub":"Prepare a consultation",
  "tile.help":"Help & emergency","tile.helpSub":"Pharmacy, doctor, hospital","tile.unlock":"Unlock the €5 pack","tile.unlockSub":"Herbal frame + sheets + analysis",
- "phrase.eyebrow":"Communication","phrase.title":"Phrase for the doctor","phrase.notice":"Answer the useful questions, then get a clear phrase in both languages, one below the other.",
+ "phrase.eyebrow":"Communication","phrase.title":"Phrase for the doctor","phrase.notice":"Answer the questions to prepare a clear statement in both languages.","phrase.mergedNotice":"Questions about pain, symptoms, medical history, allergies and medicines are all included here. Your bilingual summary is ready to show to a healthcare professional.",
    "phrase.patientLang":"My language","phrase.doctorLang":"Doctor's language","phrase.languageHint":"Choose the patient's language and the healthcare professional's language.","phrase.free":"Personal question (optional, one per line)","phrase.freePlaceholder":"E.g. How long have you had this cough?",
   "tr.inputPlaceholder":"Write or dictate your sentence","file.wordsPlaceholder":"Describe it in your own words","help.placePlaceholder":"E.g. Saint-Étienne",
  "phrase.create":"Create my phrase","phrase.speakPatient":"🔊 Listen in my language","phrase.speakDoctor":"🔊 Listen to translation",
@@ -506,7 +431,7 @@ ar:{
  "tile.phrase":"عبارة للطبيب","tile.phraseSub":"شرح حالتي","tile.translate":"المترجم","tile.translateSub":"كتابة، إملاء، استماع",
  "tile.mtc":"استكشاف الطب الصيني","tile.mtcSub":"مفاهيم تقليدية","tile.file":"ملف PDF","tile.fileSub":"التحضير لاستشارة",
  "tile.help":"مساعدة وطوارئ","tile.helpSub":"صيدلية، طبيب، مستشفى","tile.unlock":"فتح حزمة 5 €","tile.unlockSub":"إطار الأعشاب + بطاقات + تحليل",
- "phrase.eyebrow":"التواصل","phrase.title":"عبارة للطبيب","phrase.notice":"أجب عن الأسئلة المفيدة، ثم احصل على عبارة واضحة باللغتين، واحدة تحت الأخرى.",
+ "phrase.eyebrow":"التواصل","phrase.title":"عبارة للطبيب","phrase.notice":"أجب عن الأسئلة المفيدة، ثم احصل على عبارة واضحة باللغتين، واحدة تحت الأخرى.","phrase.languageHint":"اختر لغة المريض ولغة مقدم الرعاية الصحية.","phrase.mergedNotice":"تم جمع الأسئلة المتعلقة بالألم والأعراض والتاريخ الطبي والحساسية والأدوية هنا. يمكنك عرض الملخص بلغتين على مقدم الرعاية الصحية.","phrase.freePlaceholder":"مثال: منذ متى تعاني من هذا السعال؟",
  "phrase.patientLang":"لغتي","phrase.doctorLang":"لغة الطبيب","phrase.free":"سؤال شخصي (اختياري، سؤال في كل سطر)",
  "phrase.create":"إنشاء عبارتي","phrase.speakPatient":"🔊 الاستماع بلغتي","phrase.speakDoctor":"🔊 الاستماع إلى الترجمة",
  "phrase.source":"العبارة المصدر","phrase.translation":"الترجمة",
@@ -603,14 +528,14 @@ ary:{
 zh:{
  tagline:"用您的语言了解健康",
  "tab.home":"首页","tab.phrase":"医生用语","tab.translate":"翻译","tab.mtc":"中医","tab.file":"PDF 档案","tab.help":"帮助与急诊",
- "home.eyebrow":"属于您的空间","home.title":"您好,我们能帮您什么?",
+ "home.eyebrow":"属于您的空间","home.title":"您好,我们能帮您什么？",
  "home.notice":"Medical Traveler 帮助您描述情况、准备对专业人员说的话并找到指引。它不做诊断,也不能取代医疗专业人员。",
- "home.urgentTitle":"需要紧急帮助吗?","home.urgentText":"如出现胸痛、呼吸困难、意识丧失、抽搐、大量出血、意识混乱或有自杀念头,请立即拨打急救电话。",
+ "home.urgentTitle":"需要紧急帮助吗？","home.urgentText":"如出现胸痛、呼吸困难、意识丧失、抽搐、大量出血、意识混乱或有自杀念头,请立即拨打急救电话。",
  "home.urgentBtn":"查看紧急指引","home.footer":"Medical Traveler 提供信息和指引。它不做诊断、不开处方,也不能取代急救服务。",
  "tile.phrase":"医生用语","tile.phraseSub":"说明我的情况","tile.translate":"翻译","tile.translateSub":"书写、语音输入、收听",
  "tile.mtc":"探索中医","tile.mtcSub":"传统知识","tile.file":"PDF 档案","tile.fileSub":"准备就诊",
  "tile.help":"帮助与急诊","tile.helpSub":"药房、医生、医院","tile.unlock":"解锁 5 € 套餐","tile.unlockSub":"草药框架 + 卡片 + 分析",
- "phrase.eyebrow":"沟通","phrase.title":"对医生说的话","phrase.notice":"回答有用的问题,然后获得两种语言的清晰句子,一句在另一句下面。",
+ "phrase.eyebrow":"沟通","phrase.title":"对医生说的话","phrase.notice":"回答有用的问题,然后获得两种语言的清晰句子,一句在另一句下面。","phrase.languageHint":"请选择患者使用的语言和医护人员使用的语言。","phrase.mergedNotice":"这里汇总了疼痛、症状、既往病史、过敏和用药情况。您可以将双语摘要展示给医护人员。","phrase.freePlaceholder":"例如：这种咳嗽持续多久了？",
  "phrase.patientLang":"我的语言","phrase.doctorLang":"医生的语言","phrase.free":"个人问题(可选,每行一个)",
  "phrase.create":"生成我的句子","phrase.speakPatient":"🔊 用我的语言收听","phrase.speakDoctor":"🔊 收听翻译",
  "phrase.source":"源句","phrase.translation":"翻译",
@@ -630,7 +555,7 @@ zh:{
  "mtc.refText2":"这些概念不能确定健康状况。切勿延误就诊、处方治疗或急救。",
  "cadre.title":"Medical Traveler 分析框架 — 国际草药与针灸 v1.1","cadre.locked":"内容仅限 5 € 套餐。","cadre.unlock":"解锁框架(5 €)",
  "file.eyebrow":"健康信息","file.title":"就诊档案","file.notice":"创建双语档案,下载后出示给医疗专业人员。",
- "file.bilingual":"双语档案","file.q1":"1. 哪里疼?","file.intensity":"强度 0 到 10","file.duration":"从什么时候开始?","file.type":"疼痛类型","file.words":"您的原话",
+ "file.bilingual":"双语档案","file.q1":"1. 哪里疼？","file.intensity":"强度 0 到 10","file.duration":"从什么时候开始？","file.type":"疼痛类型","file.words":"您的原话",
  "file.patientLang":"患者的语言","file.doctorLang":"医生的语言","file.make":"创建并下载 PDF 档案",
  "file.commentText":"您的 PDF 已下载。您可以评价并评论本次就诊。","file.rate":"⭐ 评价","file.comment":"💬 评论",
  "help.eyebrow":"获得医疗服务","help.title":"找到合适的求助对象","help.notice":"定位是可选的,需要您的许可。营业时间来自 OpenStreetMap,可能不完整。",
@@ -639,18 +564,18 @@ zh:{
  "zone.head":"头","zone.neck":"颈部","zone.chest":"胸部","zone.belly":"腹部","zone.back":"背部","zone.arm":"手臂/手","zone.leg":"腿/脚","zone.other":"其他",
  "footer.legal":"教育原型。Medical Traveler 不是医疗器械。内容须经核实,翻译须经校对后方可发布。",
  "sec.douleur":"疼痛","sec.fievre":"发热与感染","sec.digestion":"消化","sec.respiration":"呼吸","sec.coeur":"心脏与循环","sec.neuro":"神经","sec.grossesse":"妊娠与妇科","sec.antecedents":"病史","sec.allergies":"过敏","sec.medicaments":"药物","sec.mode":"生活方式","sec.urgences":"急诊与安全",
- "q.douleur.zone":"哪里疼?","q.douleur.duree":"从什么时候开始?","q.douleur.intensite":"强度 0 到 10","q.douleur.type":"疼痛类型","q.douleur.irradiation":"疼痛会放射吗?","q.douleur.aggrave":"什么会加重?","q.douleur.soulage":"什么会缓解?","q.douleur.evol":"演变",
- "q.fievre.temp":"测量的体温(°C)","q.fievre.duree":"从什么时候开始?","q.fievre.frissons":"寒战?","q.fievre.sueurs":"出汗?","q.fievre.toux":"咳嗽?","q.fievre.gorge":"喉咙痛?","q.fievre.courbatures":"肌肉酸痛?","q.fievre.voyage":"近期旅行?",
- "q.digestion.nausee":"恶心?","q.digestion.vomi":"呕吐?","q.digestion.diarrhee":"腹泻?","q.digestion.constip":"便秘?","q.digestion.ballon":"腹胀?","q.digestion.douleur":"腹痛?","q.digestion.appetit":"食欲?","q.digestion.poids":"近期体重下降?","q.digestion.sang":"大便带血?",
- "q.respiration.essouff":"气短?","q.respiration.toux":"咳嗽?","q.respiration.sifflement":"喘息?","q.respiration.douleur":"胸痛?","q.respiration.expectoration":"痰?","q.respiration.tabac":"吸烟?","q.respiration.duree":"从什么时候开始?",
- "q.coeur.douleur":"胸痛?","q.coeur.palpitations":"心悸?","q.coeur.malaise":"晕厥?","q.coeur.jambes":"腿肿?","q.coeur.essouff":"活动时气短?","q.coeur.tension":"已知血压?","q.coeur.antec":"心脏病史?",
- "q.neuro.cephalee":"头痛?","q.neuro.vertige":"头晕?","q.neuro.faiblesse":"单侧无力?","q.neuro.parole":"言语困难?","q.neuro.sensib":"感觉变化?","q.neuro.vision":"视觉变化?","q.neuro.convuls":"抽搐?","q.neuro.mem":"记忆/意识混乱?",
- "q.grossesse.enceinte":"您怀孕了吗?","q.grossesse.allait":"哺乳?","q.grossesse.regles":"月经?","q.grossesse.douleur":"盆腔痛?","q.grossesse.perte":"阴道分泌物?","q.grossesse.contraception":"避孕?","q.grossesse.anteced":"妇科病史?",
- "q.antecedents.diabete":"糖尿病?","q.antecedents.hypertension":"高血压?","q.antecedents.asthme":"哮喘?","q.antecedents.cardio":"心脏病?","q.antecedents.cancer":"癌症?","q.antecedents.chirurgie":"手术?","q.antecedents.famille":"家族疾病?","q.antecedents.autre":"其他慢性病?",
- "q.allergies.medic":"药物过敏?","q.allergies.alim":"食物过敏?","q.allergies.autre":"其他过敏?","q.allergies.reaction":"反应类型?",
- "q.medicaments.actuel":"当前药物?","q.medicaments.dose":"剂量?","q.medicaments.duree":"从什么时候开始?","q.medicaments.automed":"自行用药?","q.medicaments.plantes":"草药/补充剂?","q.medicaments.effet":"副作用?","q.medicaments.observance":"依从性?",
- "q.mode.tabac":"吸烟?","q.mode.alcool":"酒精?","q.mode.activite":"体育活动?","q.mode.sommeil":"睡眠?","q.mode.stress":"压力?","q.mode.alim":"饮食?",
- "q.urgences.danger":"您处于紧急危险中吗?","q.urgences.suicide":"自杀念头?","q.urgences.violence":"暴力?","q.urgences.isolement":"孤立?","q.urgences.logement":"住房稳定?","q.urgences.aide":"需要社会帮助?"
+ "q.douleur.zone":"您哪里疼痛？","q.douleur.duree":"疼痛从什么时候开始？","q.douleur.intensite":"疼痛程度（0 至 10）","q.douleur.type":"疼痛的性质","q.douleur.irradiation":"疼痛是否会扩散到身体其他部位？","q.douleur.aggrave":"什么情况会使疼痛加重？","q.douleur.soulage":"什么情况可以缓解疼痛？","q.douleur.evol":"症状变化",
+ "q.fievre.temp":"测得的体温（°C）","q.fievre.duree":"发热从什么时候开始？","q.fievre.frissons":"寒战？","q.fievre.sueurs":"出汗？","q.fievre.toux":"咳嗽？","q.fievre.gorge":"喉咙痛？","q.fievre.courbatures":"肌肉酸痛？","q.fievre.voyage":"近期旅行？",
+ "q.digestion.nausee":"恶心？","q.digestion.vomi":"呕吐？","q.digestion.diarrhee":"腹泻？","q.digestion.constip":"便秘？","q.digestion.ballon":"腹胀？","q.digestion.douleur":"腹痛？","q.digestion.appetit":"食欲？","q.digestion.poids":"近期体重下降？","q.digestion.sang":"大便带血？",
+ "q.respiration.essouff":"是否有呼吸困难？","q.respiration.toux":"咳嗽？","q.respiration.sifflement":"喘息？","q.respiration.douleur":"胸痛？","q.respiration.expectoration":"痰？","q.respiration.tabac":"吸烟？","q.respiration.duree":"从什么时候开始？",
+ "q.coeur.douleur":"是否有胸痛？","q.coeur.palpitations":"心悸？","q.coeur.malaise":"晕厥？","q.coeur.jambes":"腿肿？","q.coeur.essouff":"活动时气短？","q.coeur.tension":"已知血压？","q.coeur.antec":"心脏病史？",
+ "q.neuro.cephalee":"头痛？","q.neuro.vertige":"头晕？","q.neuro.faiblesse":"单侧无力？","q.neuro.parole":"言语困难？","q.neuro.sensib":"感觉变化？","q.neuro.vision":"视觉变化？","q.neuro.convuls":"抽搐？","q.neuro.mem":"记忆/意识混乱？",
+ "q.grossesse.enceinte":"您怀孕了吗？","q.grossesse.allait":"哺乳？","q.grossesse.regles":"月经？","q.grossesse.douleur":"盆腔痛？","q.grossesse.perte":"阴道分泌物？","q.grossesse.contraception":"避孕？","q.grossesse.anteced":"妇科病史？",
+ "q.antecedents.diabete":"糖尿病？","q.antecedents.hypertension":"高血压？","q.antecedents.asthme":"哮喘？","q.antecedents.cardio":"心脏病？","q.antecedents.cancer":"癌症？","q.antecedents.chirurgie":"手术？","q.antecedents.famille":"家族疾病？","q.antecedents.autre":"其他慢性病？",
+ "q.allergies.medic":"药物过敏？","q.allergies.alim":"食物过敏？","q.allergies.autre":"其他过敏？","q.allergies.reaction":"反应类型？",
+ "q.medicaments.actuel":"当前药物？","q.medicaments.dose":"剂量？","q.medicaments.duree":"从什么时候开始？","q.medicaments.automed":"自行用药？","q.medicaments.plantes":"草药/补充剂？","q.medicaments.effet":"副作用？","q.medicaments.observance":"依从性？",
+ "q.mode.tabac":"吸烟？","q.mode.alcool":"酒精？","q.mode.activite":"体育活动？","q.mode.sommeil":"睡眠？","q.mode.stress":"压力？","q.mode.alim":"饮食？",
+ "q.urgences.danger":"您目前是否处于直接危险之中？","q.urgences.suicide":"自杀念头？","q.urgences.violence":"暴力？","q.urgences.isolement":"孤立？","q.urgences.logement":"住房稳定？","q.urgences.aide":"需要社会帮助？"
 },
 tr:{
  tagline:"Sağlık ve iyi oluş, kendi dilinizde",
@@ -662,7 +587,7 @@ tr:{
  "tile.phrase":"Doktor cümlesi","tile.phraseSub":"Durumumu anlat","tile.translate":"Çeviri","tile.translateSub":"Yaz, sesle yaz, dinle",
  "tile.mtc":"TÇT'yi keşfet","tile.mtcSub":"Geleneksel bilgiler","tile.file":"PDF dosyası","tile.fileSub":"Muayeneye hazırlan",
  "tile.help":"Yardım ve acil","tile.helpSub":"Eczane, doktor, hastane","tile.unlock":"5 € paketini aç","tile.unlockSub":"Bitki çerçevesi + kartlar + analiz",
- "phrase.eyebrow":"İletişim","phrase.title":"Doktor için cümle","phrase.notice":"Yararlı soruları yanıtlayın, ardından iki dilde net bir cümle alın, biri diğerinin altında.",
+ "phrase.eyebrow":"İletişim","phrase.title":"Doktor için cümle","phrase.notice":"Yararlı soruları yanıtlayın, ardından iki dilde net bir cümle alın, biri diğerinin altında.","phrase.languageHint":"Hastanın dilini ve sağlık uzmanının dilini seçin.","phrase.mergedNotice":"Ağrı, belirtiler, tıbbi geçmiş, alerjiler ve ilaçlarla ilgili sorular burada bir araya getirildi. İki dilli özetinizi sağlık uzmanına gösterebilirsiniz.","phrase.freePlaceholder":"Örn. Bu öksürük ne zamandır sürüyor?",
  "phrase.patientLang":"Benim dilim","phrase.doctorLang":"Doktorun dili","phrase.free":"Kişisel soru (isteğe bağlı, her satırda bir tane)",
  "phrase.create":"Cümlemi oluştur","phrase.speakPatient":"🔊 Dilimde dinle","phrase.speakDoctor":"🔊 Çeviriyi dinle",
  "phrase.source":"Kaynak cümle","phrase.translation":"Çeviri",
@@ -767,7 +692,7 @@ wo:{
  "tile.phrase":"Wax dotoom","tile.phraseSub":"Waxal sama jàmm","tile.translate":"Tekki","tile.translateSub":"Bind, wax, déglu",
  "tile.mtc":"Seet Pël Masi","tile.mtcSub":"Xam-xam bu jaar","tile.file":"PDF","tile.fileSub":"Waajal jumtukaay",
  "tile.help":"Ndimbal ak gaawaay","tile.helpSub":"Farmasi, dotoom, lopitaal","tile.unlock":"Ubbi paket 5 €","tile.unlockSub":"Mbooloo garab + kart + xam-xam",
- "phrase.eyebrow":"Wax ak ñu","phrase.title":"Wax ngir dotoom","phrase.notice":"Tontu laaj yu am solo, te jot benn wax bu leer ci ñaari làkk, benn ci suuf bi.",
+ "phrase.eyebrow":"Wax ak ñu","phrase.title":"Wax ngir dotoom","phrase.notice":"Tontu laaj yu am solo, te jot benn wax bu leer ci ñaari làkk, benn ci suuf bi.","phrase.languageHint":"Tànnal làkk bu feebar bi ak làkk bu dotoom bi.","phrase.mergedNotice":"Laaj yi aju ci metti, màndarga, wér-gi-yaram bu jaar, allergie ak garab yi, dañu leen boole fii. Mën nga won dotoom sa tënk bu ñaari làkk.","phrase.freePlaceholder":"Misaal: Ba fan la nga am tux bii?",
  "phrase.patientLang":"Sama làkk","phrase.doctorLang":"Làkk dotoom","phrase.free":"Laaj bopp (soo bëggee, benn ci benn liñ)",
  "phrase.create":"Def sama wax","phrase.speakPatient":"🔊 Déglu ci sama làkk","phrase.speakDoctor":"🔊 Déglu tekki bi",
  "phrase.source":"Wax biñu jóge","phrase.translation":"Tekki bi",
@@ -1043,7 +968,7 @@ function initTabs(){
 }
 
 function fillLangSelects(){
-  const sels = ["phrasePatientLang","phraseDoctorLang","patientLanguage","doctorLanguage","srcLang","dstLang"];
+  const sels = ["phrasePatientLang","phraseDoctorLang"];
   sels.forEach(id=>{
     const s = $(id);
     if (!s) return;
@@ -1053,15 +978,9 @@ function fillLangSelects(){
   if ($("phraseDoctorLang")) $("phraseDoctorLang").value = "en";
   if ($("patientLanguage")) $("patientLanguage").value = "en";
   if ($("doctorLanguage")) $("doctorLanguage").value = "en";
-  if ($("srcLang")) $("srcLang").value = "en";
-  if ($("dstLang")) $("dstLang").value = "fr";
 }
 
-function fillIntensity(){
-  const s = $("painIntensity");
-  if (!s) return;
-  s.innerHTML = `<option value="">—</option>` + Array.from({length:11},(_,i)=>`<option value="${i}">${i}</option>`).join("");
-}
+
 
 const NUM = {
   FR:{u:"15 ou 112",p:"18",pol:"17"}, SN:{u:"1515",p:"18"}, MA:{u:"14 ou 112",p:"15",pol:"19"},
@@ -1237,16 +1156,29 @@ async function translateText(text, src, dst){
   if (src === dst) return text;
   const local = localTranslate(text, src, dst);
   if (local) return local;
+  const apiLang = code => ({ary:"ar",zh:"zh-CN",en:"en",sw:"sw",wo:"wo"}[code] || code);
+  const from = apiLang(src), to = apiLang(dst);
+  // First try a multilingual service that supports Wolof, then use MyMemory as fallback.
   try {
-    const apiLang = code => ({ary:"ar",zh:"zh-CN",en:"en-GB",sw:"sw",wo:"wo"}[code] || code);
-    const url = "https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair="+encodeURIComponent(apiLang(src)+"|"+apiLang(dst));
+    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl="+encodeURIComponent(from)+"&tl="+encodeURIComponent(to)+"&dt=t&q="+encodeURIComponent(text);
+    const r = await fetch(url);
+    if (r.ok) {
+      const d = await r.json();
+      const translated = Array.isArray(d?.[0]) ? d[0].map(x=>x?.[0]||"").join("") : "";
+      if (translated.trim()) return translated;
+    }
+  } catch(e) {}
+  try {
+    const url = "https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair="+encodeURIComponent(from+"|"+to);
     const r = await fetch(url);
     const d = await r.json();
-    return d?.responseData?.translatedText || text;
-  } catch { return text; }
+    const translated = d?.responseData?.translatedText || "";
+    if (translated && translated !== text) return translated;
+  } catch(e) {}
+  return text;
   /* Traduction des options avec cache local */
 /* Traduction des options avec cache local */
-const OPTC = (()=>{ try{ return JSON.parse(localStorage.getItem("lya-opt")||"{}"); }catch{ return {}; } })();
+const OPTC = (()=>{ try{ return JSON.parse(localStorage.getItem("medical-traveler-opt-v2")||"{}"); }catch{ return {}; } })();
 function saveOpt(){ try{ localStorage.setItem("lya-opt", JSON.stringify(OPTC)); }catch(e){} }
 function optLabel(o){ return OPTC[LANG+"|"+o] || o; }   // synchrone : cache ou français
 const NUMERIC_RE = /^[0-9<>≤≥+\s/%.°–—-]+$/;            // on ne traduit pas les nombres
@@ -1325,53 +1257,14 @@ async function createPhrase(){
   window._lastPhrase = res;
   $("phraseResultat").innerHTML = `
     <div class="result-box result-vert"><strong>${esc(t("phrase.source"))}</strong>
-      <div id="phraseSrcText" style="white-space:pre-line">${esc(srcLines.join("\n"))}</div></div>
+      <div id="phraseSrcText" lang="${esc(src)}" dir="${dirOf(src)}" style="white-space:pre-line;text-align:start">${esc(srcLines.join("\n"))}</div></div>
     <div class="result-box result-vert"><strong>${esc(t("phrase.translation"))}</strong>
-      <div id="phraseDstText" style="white-space:pre-line">${esc(dstLines.join("\n"))}</div></div>`;
+      <div id="phraseDstText" lang="${esc(dst)}" dir="${dirOf(dst)}" style="white-space:pre-line;text-align:start">${esc(dstLines.join("\n"))}</div></div>`;
   return res;
 }
 
-/* Traducteur */
-const QUOTA_KEY = "lya-tr-quota";
-function getQuota(){
-  const today = new Date().toISOString().slice(0,10);
-  try {
-    const q = JSON.parse(localStorage.getItem(QUOTA_KEY) || "{}");
-    if (q.date !== today) return {date:today, count:0};
-    return q;
-  } catch { return {date:today, count:0}; }
-}
-function setQuota(q){ try { localStorage.setItem(QUOTA_KEY, JSON.stringify(q)); } catch(e){} }
+/* Traducteur autonome retiré : la traduction reste intégrée à la phrase bilingue. */
 function isUnlocked(){ try { return localStorage.getItem("lya-unlocked") === "1"; } catch(e){ return false; } }
-async function renderQuota(){
-  const q = getQuota();
-  const left = Math.max(0, 5 - q.count);
-  const box = $("trQuota");
-  if (!box) return;
-  if (isUnlocked()){
-    box.innerHTML = `<strong>✅ ${esc(await uiTr("Pack débloqué", LANG))}</strong><p class="notice">${esc(await uiTr("Traducteur illimité.", LANG))}</p>`;
-  } else {
-    box.innerHTML = `<strong>${left} ${esc(await uiTr("essai(s) restant(s)", LANG))}</strong><p class="notice">${esc(await uiTr("5 essais gratuits par jour. Débloquez l'illimité pour 5 €.", LANG))}</p>`;
-  }
-}
-async function doTranslate(){
-  if (!isUnlocked()){
-    const q = getQuota();
-    if (q.count >= 5){
-      $("translationResult").innerHTML = `<p class="notice error">${esc(await uiTr("Quota atteint. Débloquez l'illimité pour 5 €.", LANG))}</p>`;
-      return;
-    }
-    q.count += 1; setQuota(q); renderQuota();
-  }
-  const q = $("sourceText").value.trim();
-  if (!q) return $("sourceText").focus();
-  const src = $("srcLang").value, dst = $("dstLang").value;
-  $("translationResult").innerHTML = `<p class="notice">…</p>`;
-  const tr = await translateText(q, src, dst);
-  $("translationResult").innerHTML = `
-    <strong>${esc(t("phrase.source"))}</strong><p>${esc(q)}</p>
-    <strong>${esc(t("phrase.translation"))}</strong><p id="translatedText">${esc(tr)}</p>`;
-}
 
 /* Déblocage */
 function checkUnlock(){
@@ -1562,170 +1455,12 @@ async function generateAnalyse(){
   $("analyseResult").innerHTML = h;
 }
 
-/* PDF */
-function loadJsPDF(){
-  return new Promise((resolve)=>{
-    if (window.jspdf) return resolve(window.jspdf.jsPDF);
-    const s = document.createElement("script");
-    s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
-    s.onload = ()=> resolve(window.jspdf.jsPDF);
-    s.onerror = ()=> resolve(null);
-    document.head.appendChild(s);
-  });
-}
-
-async function exportPdf(title, lines){
-  const JsPDF = await loadJsPDF();
-  if (!JsPDF) return null;
-  const doc = new JsPDF();
-  // Détection caractères non-latins
-  const hasNonLatin = lines.some(l => /[\u0600-\u06FF\u4E00-\u9FFF]/.test(l));
-  // Preserve all Unicode text. jsPDF's default font may not embed every script;
-  // never silently replace Arabic or Chinese characters with question marks.
-  doc.setFontSize(16);
-  doc.text(title, 14, 20);
-  doc.setFontSize(10);
-  let y = 30;
-  lines.forEach(l=>{
-    const split = doc.splitTextToSize(l, 180);
-    split.forEach(s=>{
-      if (y > 280){ doc.addPage(); y = 20; }
-      doc.text(s, 14, y); y += 6;
-    });
-  });
-  return doc;
-}
-
-async function exportPainPdf(){
-  const z = [...document.querySelectorAll("#painRegions input:checked")].map(x=>x.value);
-  const intensity = $("painIntensity").value;
-  const duration = $("painDuration").value;
-  const type = $("painType").value;
-  const words = $("painWords").value;
-  const langP = $("phrasePatientLang").value;
-  const langD = $("phraseDoctorLang").value;
-  const linesP = [];
-  linesP.push("=== " + (LANG_NAMES[langP]||langP) + " ===");
-  linesP.push(await uiTr("Dossier de consultation", langP) + " — Medical Traveler");
-  linesP.push(await uiTr("Date", langP) + ": " + new Date().toLocaleString());
-  linesP.push("");
-  const zP = z.length ? await translateText(z.join(", "), "fr", langP) : "—";
-  const durationP = duration ? await translateText(duration, "fr", langP) : "—";
-  const typeP = type ? await translateText(type, "fr", langP) : "—";
-  const wordsP = words ? await translateText(words, LANG, langP) : "—";
-  linesP.push(await uiTr("1. Où avez-vous mal ?", langP) + " " + zP);
-  linesP.push(await uiTr("Intensité de 0 à 10", langP) + " : " + (intensity ? intensity + "/10" : "—"));
-  linesP.push(await uiTr("Depuis quand ?", langP) + " : " + durationP);
-  linesP.push(await uiTr("Type de douleur", langP) + " : " + typeP);
-  linesP.push(await uiTr("Vos mots exacts", langP) + " : " + wordsP);
-
-  const linesD = [];
-  linesD.push("=== " + (LANG_NAMES[langD]||langD) + " ===");
-  linesD.push(await translateText("Consultation file", "en", langD) + " — Medical Traveler");
-  linesD.push(await translateText("Date", "en", langD) + ": " + new Date().toLocaleString());
-  linesD.push("");
-  const zD = z.length ? await translateText(z.join(", "), "fr", langD) : "—";
-  const durationD = duration ? await translateText(duration, "fr", langD) : "—";
-  const typeD = type ? await translateText(type, "fr", langD) : "—";
-  const wordsD = words ? await translateText(words, LANG, langD) : "—";
-  linesD.push(await translateText("1. Where does it hurt?", "en", langD) + " " + zD);
-  linesD.push(await translateText("Intensity", "en", langD) + ": " + (intensity || "—") + "/10");
-  linesD.push(await translateText("Since when", "en", langD) + ": " + durationD);
-  linesD.push(await translateText("Type", "en", langD) + ": " + typeD);
-  linesD.push(await translateText("Patient words", "en", langD) + ": " + wordsD);
-  linesD.push("");
-  linesD.push(await translateText("Declared by the patient. Not a medical diagnosis.", "en", langD));
-
-  const all = [...linesP, "", "———", "", ...linesD];
-  const doc = await exportPdf("Medical Traveler — Consultation file", all);
-  if (doc){
-    doc.save("medical-traveler-consultation.pdf");
-    $("painPdfStatus").textContent = await uiTr("PDF téléchargé.", LANG);
-    $("commentBox").hidden = false;
-  }
-}
-
-/* OSM */
-async function places(type){
-  if (!navigator.geolocation){
-    $("geoError").textContent = await uiTr("Géolocalisation indisponible.", LANG);
-    return;
-  }
-  $("geoStatus").textContent = await uiTr("Recherche…", LANG);
-  navigator.geolocation.getCurrentPosition(async p=>{
-    const lat = p.coords.latitude, lon = p.coords.longitude;
-    $("geoStatus").textContent = await uiTr("Recherche des lieux…", LANG);
-    const amenity = type === "pharmacy" ? "pharmacy" : type === "doctor" ? "doctors" : "hospital";
-    const q = `[out:json][timeout:20];node(around:5000,${lat},${lon})["amenity"="${amenity}"];out 20;`;
-    try {
-      const r = await fetch("https://overpass-api.de/api/interpreter", {method:"POST", body:q});
-      const d = await r.json();
-      renderPlaces(d.elements || []);
-      $("geoStatus").textContent = "";
-    } catch {
-      $("geoError").textContent = await uiTr("Erreur OSM.", LANG);
-    }
-  }, async e=>{
-    $("geoStatus").textContent = "";
-    $("geoError").textContent = e.code === 1 ? await uiTr("Autorisation refusée.", LANG) : await uiTr("Position indisponible.", LANG);
-  }, {enableHighAccuracy:true, timeout:15000});
-}
-
-/* Horaires OSM : ouvert / fermé / inconnu (formats courants) */
-function isOpen(oh, now = new Date()){
-  if (!oh) return null;
-  if (oh.trim() === "24/7") return true;
-  const D = ["Su","Mo","Tu","We","Th","Fr","Sa"];
-  const day = D[now.getDay()], m = now.getHours()*60 + now.getMinutes();
-  let found = false, open = false;
-  oh.split(";").forEach(p=>{
-    const r = p.trim().match(/^(?:(Mo|Tu|We|Th|Fr|Sa|Su)(?:-(Mo|Tu|We|Th|Fr|Sa|Su))?)\s+(\d{1,2}:\d{2})-(\d{1,2}:\d{2})$/);
-    if (!r) return;
-    const a = D.indexOf(r[1]), b = r[2] ? D.indexOf(r[2]) : a, c = D.indexOf(day);
-    const inDay = a <= b ? (c >= a && c <= b) : (c >= a || c <= b);
-    if (!inDay) return;
-    const tm = s => { const [h,mi] = s.split(":").map(Number); return h*60+mi; };
-    found = true;
-    const s = tm(r[3]), e = tm(r[4]);
-    if (s <= e ? (m >= s && m < e) : (m >= s || m < e)) open = true;
-  });
-  return found ? open : null;
-}
-async function renderPlaces(list){
-  const box = $("geoResults");
-  if (!list.length){ box.innerHTML = `<p class="notice">${esc(await uiTr("Aucun lieu trouvé dans 5 km.", LANG))}</p>`; return; }
-  const raw = OPEN_L[LANG] || OPEN_L.en;
-  const lab = await Promise.all(raw.map(x=>uiTr(x, LANG, OPEN_L[LANG] ? LANG : "en")));
-  const unnamed = await uiTr("Sans nom", LANG);
-  box.innerHTML = list.map(el=>{
-    const o = isOpen(el.tags?.opening_hours);
-    const st = o===true ? [lab[0],"#1d7a46","#fff"] : o===false ? [lab[1],"#a93232","#fff"] : [lab[2],"#9aa5a0","#fff"];
-    return `<div class="result-box"><strong>${esc(el.tags?.name||unnamed)}</strong>
-      <p class="notice">${esc(el.tags?.["addr:street"]||"")}</p>
-      <span class="tag" style="background:${st[1]};color:${st[2]}">${esc(st[0])}</span>
-      <a class="secondary full" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${el.lat},${el.lon}">🧭 Google Maps</a>
-      <a class="secondary full" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${el.lat}&mlon=${el.lon}#map=18/${el.lat}/${el.lon}">🗺️ OpenStreetMap</a>
-    </div>`;
-  }).join("");
-}
-
-function speak(text, code){
-  if (!text) return;
-  if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = VOICE[code] || "fr-FR";
-  const v = speechSynthesis.getVoices().find(x=>x.lang && x.lang.toLowerCase().startsWith((VOICE[code]||"fr").slice(0,2)));
-  if (v) u.voice = v;
-  speechSynthesis.speak(u);
-}
+/* Export PDF retiré : le résumé bilingue est désormais intégré à « Phrase pour le médecin ». */
 
 function init(){
   safe(initTheme);
   safe(initTabs);
   safe(fillLangSelects);
-  safe(fillIntensity);
-  safe(renderQuota);
   safe(updateEmergency);
   safe(checkUnlock);
   safe(applyI18n);
@@ -1736,26 +1471,16 @@ function init(){
     const previous = LANG;
     LANG = e.target.value;
     if ($("phrasePatientLang")?.value === previous) $("phrasePatientLang").value = LANG;
-    if ($("srcLang")?.value === previous) $("srcLang").value = LANG;
     try { localStorage.setItem("medical-traveler-language", LANG); } catch(err){}
     safe(applyI18n);
     safe(updateEmergency);
-    safe(renderQuota);
-  });
+    });
   on("urgentButton", "click", ()=> alert("En cas de danger immédiat, appelez les urgences locales. En France : 15 ou 112."));
   on("btnPhrase", "click", createPhrase);
   on("phraseSpeakPatient", "click", ()=> speak($("phraseSrcText")?.textContent||"", $("phrasePatientLang").value));
   on("phraseSpeakDoctor", "click", ()=> speak($("phraseDstText")?.textContent||"", $("phraseDoctorLang").value));
-  on("translateButton", "click", doTranslate);
-  on("speakSource", "click", ()=> speak($("sourceText").value, $("srcLang").value));
-  on("speakResult", "click", ()=> speak($("translatedText")?.textContent||"", $("dstLang").value));
-  on("copyTranslation", "click", ()=>{
-    const x = $("translatedText")?.textContent||"";
-    if (x) navigator.clipboard?.writeText(x).catch(()=>alert("Copie impossible."));
-  });
   on("btnMtc", "click", showMTC);
   on("btnAnalyse", "click", generateAnalyse);
-  on("makePainPdf", "click", exportPainPdf);
   on("btnLocate", "click", ()=> places("pharmacy"));
   document.querySelectorAll("[data-type]").forEach(b=> b.onclick = ()=> places(b.dataset.type));
   on("country", "change", updateEmergency);
@@ -1789,7 +1514,7 @@ const ALERT_TXT = {fr:"⚠️ Une réponse peut indiquer une urgence. Appelez le
 const COPIED_TXT = {fr:"Texte copié.",en:"Text copied.",es:"Texto copiado.",ar:"تم نسخ النص."};
 const dirOf = l => (l === "ar" || l === "ary") ? "rtl" : "ltr";
 const pick = (obj, l) => obj[l] || obj.en;
-const MEDICAL_TRAVELER_UI_CACHE = (()=>{ try { return JSON.parse(localStorage.getItem("medical-traveler-ui-cache") || "{}"); } catch(e) { return {}; } })();
+const MEDICAL_TRAVELER_UI_CACHE = (()=>{ try { return JSON.parse(localStorage.getItem("medical-traveler-ui-cache-v2") || "{}"); } catch(e) { return {}; } })();
 async function uiTr(text, lang = LANG, source = "fr"){
   if (!text || source === lang) return text;
   const key = lang + "|" + source + "|" + text;
@@ -1797,7 +1522,7 @@ async function uiTr(text, lang = LANG, source = "fr"){
   const translated = await translateText(text, source, lang);
   if (translated && translated !== text){
     MEDICAL_TRAVELER_UI_CACHE[key] = translated;
-    try { localStorage.setItem("medical-traveler-ui-cache", JSON.stringify(MEDICAL_TRAVELER_UI_CACHE)); } catch(e){}
+    try { localStorage.setItem("medical-traveler-ui-cache-v2", JSON.stringify(MEDICAL_TRAVELER_UI_CACHE)); } catch(e){}
   }
   return translated || text;
 }
@@ -1851,36 +1576,13 @@ function swapExtra(){
   const x = a.value; a.value = b.value; b.value = x;
   if (window._lastPhrase) createPhrase();
 }
-async function triageRun(){
-  const T_ = trL(LANG);
-  const source = TRI[LANG] ? LANG : "en";
-  const anyFlag = document.querySelectorAll(".trFlag:checked").length > 0;
-  const txt = ($("trTxt").value || "").toLowerCase();
-  let k = "r2";
-  if (anyFlag || /poitrine|respir|saign|suicid|chest|breath|bleed|صدر|تنفس|نزيف|انتحار|胸|呼吸|göğüs|nefes|kanama|intihar/.test(txt)) k = "r0";
-  else if (/fièvre|fievre|ventre|toux|fever|belly|cough|حمى|سعال|بطن|ateş|homa/.test(txt)) k = "r1";
-  const cls = k === "r0" ? "result-rouge" : "";
-  const heading = await uiTr(T_[k], LANG, source);
-  const message = await uiTr(T_[k+"m"], LANG, source);
-  const number = await uiTr(T_.num, LANG, source);
-  $("trOut").innerHTML = `<div class="result-box ${cls}"><strong>${esc(heading)}</strong><p>${esc(message)}</p><p class="notice"><strong>${esc(number)}</strong></p></div>`;
-}
 async function refreshExtra(){
-  const T_ = trL(LANG), S = pick(SHOWL, LANG);
-  const source = TRI[LANG] ? LANG : "en";
-  const tr = x => uiTr(x, LANG, source);
-  document.querySelector('[data-tab="triage"]').textContent = await tr(T_.t);
-  $("trT").textContent = await tr(T_.t);
-  $("trFlagsT").textContent = await tr(T_.flagsT);
-  const flags = await Promise.all(T_.flags.map(f=>tr(f)));
-  $("trFlags").innerHTML = flags.map((f,i)=>`<label class="choice"><input type="checkbox" class="trFlag" value="${i}"> ${esc(f)}</label>`).join("");
-  $("trTxtL").textContent = await tr(T_.txt);
-  $("trGo").textContent = await tr(T_.go);
-  $("trNote").textContent = await tr(T_.note);
-  const labels = await Promise.all(S.map(x=>tr(x)));
-  $("btnShowDoc").textContent = labels[0];
-  $("btnShare").textContent = labels[1];
-  $("btnSwap").textContent = labels[2];
+  const S = pick(SHOWL, LANG);
+  const source = SHOWL[LANG] ? LANG : "en";
+  const labels = await Promise.all(S.map(x=>uiTr(x, LANG, source)));
+  if ($("btnShowDoc")) $("btnShowDoc").textContent = labels[0];
+  if ($("btnShare")) $("btnShare").textContent = labels[1];
+  if ($("btnSwap")) $("btnSwap").textContent = labels[2];
 }
 function extraInit(){
   $("gateBtns").innerHTML = GATE_LANGS.map(([k,n])=>`<button data-l="${k}" style="direction:${dirOf(k)}">${esc(n)}</button>`).join("");
@@ -1893,8 +1595,7 @@ function extraInit(){
   document.documentElement.lang = LANG;
   document.documentElement.dir = dirOf(LANG);
   $("gate").classList.add("hide");
-  try { $("phrasePatientLang").value = LANG; $("srcLang").value = LANG; } catch(e){}
-  $("trGo").onclick = triageRun;
+  try { $("phrasePatientLang").value = LANG; } catch(e){}
   $("btnShowDoc").onclick = showDocExtra;
   $("btnShare").onclick = shareExtra;
   $("btnSwap").onclick = swapExtra;
@@ -1905,18 +1606,24 @@ function extraInit(){
 document.addEventListener("DOMContentLoaded", extraInit);
 document.addEventListener("DOMContentLoaded", init);
 /* ================= MEDICAL_TRAVELER FIX v2 (bloc autonome) ================= */
-const MEDICAL_TRAVELER_OPTC = (()=>{ try{ return JSON.parse(localStorage.getItem("lya-opt")||"{}"); }catch{ return {}; } })();
-function lyaSaveOpt(){ try{ localStorage.setItem("lya-opt", JSON.stringify(MEDICAL_TRAVELER_OPTC)); }catch(e){} }
+const MEDICAL_TRAVELER_OPTC = (()=>{ try{ return JSON.parse(localStorage.getItem("medical-traveler-opt-v2")||"{}"); }catch{ return {}; } })();
+function lyaSaveOpt(){ try{ localStorage.setItem("medical-traveler-opt-v2", JSON.stringify(MEDICAL_TRAVELER_OPTC)); }catch(e){} }
 const MEDICAL_TRAVELER_NUM_RE = /^[0-9<>≤≥+\s/%.°–—-]+$/;
 function optLabel(o){ return MEDICAL_TRAVELER_OPTC[LANG+"|"+o] || o; }
+const MEDICAL_TRAVELER_PENDING_OPT = new Map();
 async function optTr(txt, lang){
   if (lang === "fr" || !txt || MEDICAL_TRAVELER_NUM_RE.test(txt)) return txt;
   const k = lang + "|" + txt;
   if (MEDICAL_TRAVELER_OPTC[k]) return MEDICAL_TRAVELER_OPTC[k];
-  let tr = txt;
-  try { tr = await translateText(txt, "fr", lang) || txt; } catch(e){}
-  if (tr && tr !== txt){ MEDICAL_TRAVELER_OPTC[k] = tr; lyaSaveOpt(); }
-  return tr;
+  if (MEDICAL_TRAVELER_PENDING_OPT.has(k)) return MEDICAL_TRAVELER_PENDING_OPT.get(k);
+  const job = (async()=>{
+    let translated = txt;
+    try { translated = await translateText(txt, "fr", lang) || txt; } catch(e){}
+    if (translated && translated !== txt){ MEDICAL_TRAVELER_OPTC[k] = translated; lyaSaveOpt(); }
+    return translated;
+  })();
+  MEDICAL_TRAVELER_PENDING_OPT.set(k, job);
+  try { return await job; } finally { MEDICAL_TRAVELER_PENDING_OPT.delete(k); }
 }
 
 let MEDICAL_TRAVELER_BUSY = false;
@@ -1961,7 +1668,8 @@ async function renderPhraseSections(){
       const key = "q." + section.id + "." + q.k;
       const ownLabel = I18N[LANG]?.[key];
       const label = ownLabel ?? await uiTr(I18N.en[key] ?? I18N.fr[key] ?? key, LANG, I18N.en[key] ? "en" : "fr");
-      h += `<label>${esc(label)}</label><select data-k="${section.id+"_"+q.k}"><option value="">—</option>${q.o.map(o=>`<option value="${esc(o)}">${esc(optLabel(o))}</option>`).join("")}</select>`;
+      const optionLabels = await Promise.all(q.o.map(async o => LANG === "fr" ? o : await optTr(o, LANG)));
+      h += `<label>${esc(label)}</label><select data-k="${section.id+"_"+q.k}"><option value="">—</option>${q.o.map((o,j)=>`<option value="${esc(o)}">${esc(optionLabels[j])}</option>`).join("")}</select>`;
     }
     h += `</details>`;
     if (version !== phraseRenderVersion) return;
