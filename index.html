@@ -224,17 +224,14 @@ button.danger{background:#fff1f0;color:var(--red);border:1px solid #f0c9c6;borde
     <h1 data-i18n="help.title">Trouver le bon interlocuteur</h1>
     <p class="notice" data-i18n="help.notice">La géolocalisation est optionnelle et nécessite votre autorisation. Les horaires proviennent d'OpenStreetMap et peuvent être incomplets.</p>
     <div style="background:#fff3e0;border:2px solid #ef6c00;border-radius:12px;padding:12px;margin:10px 0;font-weight:700;line-height:1.6">
-      🌐 <strong>Nécessitent une connexion Internet :</strong> traduction à la volée (questions, réponses, phrases médecin), recherche de pharmacies / médecins / hôpitaux (OpenStreetMap), dictée vocale en ligne.<br>
-      ✅ <strong>Fonctionnent sans Internet :</strong> questionnaires MTC et santé, numéros d'urgence, phrases déjà traduites et mises en cache.
+      <span data-i18n="help.netOnline" style="display:block">🌐 Nécessitent une connexion Internet : traduction à la volée, recherche de pharmacies / médecins / hôpitaux, dictée vocale.</span>
+      <span data-i18n="help.netOffline" style="display:block;margin-top:6px">✅ Fonctionnent sans Internet : questionnaires, numéros d'urgence, contenu déjà mis en cache.</span>
     </div>
     <div style="background:#fff8e1;border:2px solid #f9a825;border-radius:12px;padding:12px;margin:10px 0;font-weight:700;line-height:1.6">
-      ⏳ <strong>Attention : la recherche de professionnels de santé peut prendre de quelques secondes à 2-3 minutes.</strong><br>
-      📍 <strong>Autorisez ou activez le GPS</strong> de votre téléphone (bouton « Me localiser » ci-dessous, puis « Autoriser » quand le navigateur le demande) pour un résultat plus rapide et plus précis.
+      <span data-i18n="help.loadGps">⏳ La recherche peut prendre de quelques secondes à 2-3 minutes. 📍 Activez le GPS : « Me localiser » puis « Autoriser ».</span>
     </div>
     <div style="background:#e8f5e9;border:2px solid #2e7d32;border-radius:12px;padding:12px;margin:10px 0;line-height:1.6">
-      🔒 <strong>Vos données</strong><br>
-      <strong>Restent dans votre smartphone</strong> (jamais envoyées) : vos réponses aux questionnaires santé et MTC, vos repères exploratoires, l'analyse approfondie, le PDF généré, votre statut d'achat.<br>
-      <strong>Envoyées sur Internet</strong> (uniquement quand vous utilisez ces fonctions) : le texte à traduire vers le service de traduction en ligne ; la ville ou la position GPS vers OpenStreetMap pour trouver des professionnels à proximité ; votre voix vers le service de dictée du navigateur quand vous dictez.
+      <span data-i18n="help.privacyNotice">🔒 Vos données : restent sur votre téléphone (réponses, analyse, PDF, achats). Envoyées sur Internet seulement si vous utilisez ces fonctions : texte à traduire, ville ou position (OpenStreetMap), voix (dictée).</span>
     </div>
   </div>
   <div class="card">
@@ -280,6 +277,10 @@ button.danger{background:#fff1f0;color:var(--red);border:1px solid #f0c9c6;borde
 
 const I18N = {
 fr:{
+ "help.netOnline":"🌐 Nécessitent une connexion Internet : traduction à la volée, recherche de pharmacies / médecins / hôpitaux, dictée vocale.",
+ "help.netOffline":"✅ Fonctionnent sans Internet : questionnaires, numéros d'urgence, contenu déjà mis en cache.",
+ "help.loadGps":"⏳ La recherche peut prendre de quelques secondes à 2-3 minutes. 📍 Activez le GPS : « Me localiser » puis « Autoriser ».",
+ "help.privacyNotice":"🔒 Vos données : restent sur votre téléphone (réponses, analyse, PDF, achats). Envoyées sur Internet seulement si vous utilisez ces fonctions : texte à traduire, ville ou position (OpenStreetMap), voix (dictée).",
  tagline:"Santé bien-être, dans votre langue",
  "tab.home":"Accueil","tab.phrase":"Phrase médecin","tab.translate":"Traducteur","tab.mtc":"MTC","tab.file":"Dossier PDF","tab.help":"Aide & urgences",
  "home.eyebrow":"Un espace pour vous","home.title":"Bonjour. Comment pouvons-nous vous aider ?",
@@ -333,6 +334,10 @@ fr:{
  "q.urgences.danger":"Êtes-vous en danger immédiat ?","q.urgences.suicide":"Idées suicidaires ?","q.urgences.violence":"Violence subie ?","q.urgences.isolement":"Isolement ?","q.urgences.logement":"Logement stable ?","q.urgences.aide":"Besoin d'aide sociale ?"
 },
 en:{
+ "help.netOnline":"🌐 Requires Internet: on-the-fly translation, pharmacy/doctor/hospital search, voice dictation.",
+ "help.netOffline":"✅ Works offline: questionnaires, emergency numbers, cached content.",
+ "help.loadGps":"⏳ The search can take from a few seconds to 2-3 minutes. 📍 Turn on GPS: "Locate me" then "Allow".",
+ "help.privacyNotice":"🔒 Your data: stays on your phone (answers, analysis, PDF, purchases). Sent online only when you use those features: text to translate, city or location (OpenStreetMap), voice (dictation).",
  tagline:"Health & wellbeing, in your language",
  "tab.home":"Home","tab.phrase":"Doctor phrase","tab.translate":"Translator","tab.mtc":"TCM","tab.file":"PDF file","tab.help":"Help & emergency",
  "home.eyebrow":"A space for you","home.title":"Hello. How can we help you?",
@@ -386,6 +391,10 @@ en:{
  "q.urgences.danger":"Are you in immediate danger?","q.urgences.suicide":"Suicidal thoughts?","q.urgences.violence":"Violence?","q.urgences.isolement":"Isolation?","q.urgences.logement":"Stable housing?","q.urgences.aide":"Social support needed?"
 },
 es:{
+ "help.netOnline":"🌐 Requieren Internet: traducción al vuelo, búsqueda de farmacias/médicos/hospitales, dictado por voz.",
+ "help.netOffline":"✅ Sin Internet: cuestionarios, números de emergencia, contenido guardado.",
+ "help.loadGps":"⏳ La búsqueda puede tardar de unos segundos a 2-3 minutos. 📍 Active el GPS: «Ubicarme» y luego «Permitir».",
+ "help.privacyNotice":"🔒 Sus datos: permanecen en su teléfono (respuestas, análisis, PDF, compras). Se envían a Internet solo si usa esas funciones: texto a traducir, ciudad o ubicación (OpenStreetMap), voz (dictado).",
  tagline:"Salud y bienestar, en tu idioma",
  "tab.home":"Inicio","tab.phrase":"Frase médico","tab.translate":"Traductor","tab.mtc":"MTC","tab.file":"Dossier PDF","tab.help":"Ayuda y urgencias",
  "home.eyebrow":"Un espacio para ti","home.title":"Hola. ¿Cómo podemos ayudarte?",
@@ -438,6 +447,10 @@ es:{
  "q.urgences.danger":"¿Está en peligro inmediato?","q.urgences.suicide":"¿Ideas suicidas?","q.urgences.violence":"¿Violencia?","q.urgences.isolement":"¿Aislamiento?","q.urgences.logement":"¿Vivienda estable?","q.urgences.aide":"¿Necesita ayuda social?"
 },
 ar:{
+ "help.netOnline":"🌐 يتطلب الإنترنت: الترجمة الفورية، البحث عن صيدليات/أطباء/مستشفيات، الإملاء الصوتي.",
+ "help.netOffline":"✅ بدون إنترنت: الاستبيانات، أرقام الطوارئ، المحتوى المحفوظ.",
+ "help.loadGps":"⏳ قد يستغرق البحث من ثوانٍ إلى 2-3 دقائق. 📍 فعّل GPS: «حدد موقعي» ثم «السماح».",
+ "help.privacyNotice":"🔒 بياناتك: تبقى على هاتفك (الإجابات، التحليل، PDF، المشتريات). تُرسل عبر الإنترنت فقط عند استخدام هذه الوظائف: النص المراد ترجمته، المدينة أو الموقع (OpenStreetMap)، الصوت (الإملاء).",
  tagline:"الصحة والعافية بلغتك",
  "tab.home":"الرئيسية","tab.phrase":"عبارة للطبيب","tab.translate":"المترجم","tab.mtc":"الطب الصيني","tab.file":"ملف PDF","tab.help":"مساعدة وطوارئ",
  "home.eyebrow":"مساحة لك","home.title":"مرحبًا. كيف يمكننا مساعدتك؟",
@@ -490,6 +503,10 @@ ar:{
  "q.urgences.danger":"هل أنت في خطر فوري؟","q.urgences.suicide":"أفكار انتحارية؟","q.urgences.violence":"عنف؟","q.urgences.isolement":"عزلة؟","q.urgences.logement":"سكن مستقر؟","q.urgences.aide":"مساعدة اجتماعية؟"
 },
 ur:{
+ "help.netOnline":"🌐 انٹرنیٹ ضروری: فوری ترجمہ، فارمیسی/ڈاکٹر/ہسپتال کی تلاش، آواز سے لکھائی۔",
+ "help.netOffline":"✅ انٹرنیٹ کے بغیر: سوالنامے، ہنگامی نمبر، محفوظ شدہ مواد۔",
+ "help.loadGps":"⏳ تلاش میں کچھ سیکنڈ سے 2-3 منٹ لگ سکتے ہیں۔ 📍 GPS فعال کریں: «میرا مقام» پھر «اجازت دیں»۔",
+ "help.privacyNotice":"🔒 آپ کا ڈیٹا: آپ کے فون پر رہتا ہے (جوابات، تجزیہ، PDF، خریداری)۔ صرف انہی استعمال کرنے پر انٹرنیٹ پر جاتا ہے: ترجمے کا متن، شہر یا مقام (OpenStreetMap)، آواز (ڈکٹیشن)۔",
  /* PLACEHOLDER URDU : base minimale, à faire relire par un locuteur natif. */
  tagline:"صحت اور بہبود، آپ کی زبان میں",
  "tab.home":"سرورق","tab.phrase":"ڈاکٹر کے لیے جملے","tab.translate":"ترجمہ","tab.mtc":"TCM","tab.file":"PDF","tab.help":"مدد و ہنگامی",
@@ -500,6 +517,10 @@ ur:{
  "footer.legal":"تعلیمی پروٹوٹائپ۔ Medical Traveler کوئی میڈیکل ڈیوائس نہیں۔"
 },
 fa:{
+ "help.netOnline":"🌐 اینترنت لازم است: ترجمه فوری، جستجوی داروخانه/پزشک/بیمارستان، دیکته صوتی.",
+ "help.netOffline":"✅ بدون اینترنت: پرسشنامه‌ها، شماره‌های فوریتی، محتوای ذخیره‌شده.",
+ "help.loadGps":"⏳ جستجو ممکن است از چند ثانیه تا ۲-۳ دقیقه طول بکشد. 📍 GPS را فعال کنید: «مکان من» سپس «اجازه دادن».",
+ "help.privacyNotice":"🔒 داده‌های شما: روی گوشی شما می‌ماند (پاسخ‌ها، تحلیل، PDF، خریدها). فقط هنگام استفاده از این امکانات به اینترنت می‌رود: متن ترجمه، شهر یا موقعیت (OpenStreetMap)، صدا (دیکته).",
  /* PLACEHOLDER PERSAN : base minimale, à faire relire par un locuteur natif. */
  tagline:"سلامتی و بهبود، به زبان شما",
  "tab.home":"خانه","tab.phrase":"جمله برای پزشک","tab.translate":"ترجمه","tab.mtc":"TCM","tab.file":"PDF","tab.help":"کمک و فوریت",
@@ -510,6 +531,10 @@ fa:{
  "footer.legal":"نمونه آموزشی. Medical Traveler دستگاه پزشکی نیست."
 },
 zh:{
+ "help.netOnline":"🌐 需要联网：即时翻译、查找药店/医生/医院、语音输入。",
+ "help.netOffline":"✅ 离线可用：问卷、紧急电话号码、已缓存内容。",
+ "help.loadGps":"⏳ 搜索可能需要几秒到2-3分钟。📍 请开启GPS：「定位我」，然后点「允许」。",
+ "help.privacyNotice":"🔒 您的数据：保存在您的手机上（问卷答案、分析、PDF、购买记录）。只有使用相关功能时才会上网：待翻译文本、城市或位置（OpenStreetMap）、语音（听写）。",
  tagline:"用您的语言了解健康",
  "tab.home":"首页","tab.phrase":"医生用语","tab.translate":"翻译","tab.mtc":"中医","tab.file":"PDF 档案","tab.help":"帮助与急诊",
  "home.eyebrow":"属于您的空间","home.title":"您好,我们能帮您什么？",
@@ -562,6 +587,10 @@ zh:{
  "q.urgences.danger":"您目前是否处于直接危险之中？","q.urgences.suicide":"自杀念头？","q.urgences.violence":"暴力？","q.urgences.isolement":"孤立？","q.urgences.logement":"住房稳定？","q.urgences.aide":"需要社会帮助？"
 },
 tr:{
+ "help.netOnline":"🌐 İnternet gerekir: anlık çeviri, eczane/doktor/hastane arama, sesli dikte.",
+ "help.netOffline":"✅ İnternetsiz: anketler, acil durum numaraları, önbellekteki içerik.",
+ "help.loadGps":"⏳ Arama birkaç saniyeden 2-3 dakikaya kadar sürebilir. 📍 GPS'i açın: «Konumumu bul», sonra «İzin ver».",
+ "help.privacyNotice":"🔒 Verileriniz: telefonunuzda kalır (yanıtlar, analiz, PDF, satın almalar). Yalnızca bu özellikleri kullanırken internete gider: çevrilecek metin, şehir veya konum (OpenStreetMap), ses (dikte).",
  tagline:"Sağlık ve iyi oluş, kendi dilinizde",
  "tab.home":"Ana sayfa","tab.phrase":"Doktor cümlesi","tab.translate":"Çeviri","tab.mtc":"TÇT","tab.file":"PDF dosyası","tab.help":"Yardım ve acil",
  "home.eyebrow":"Size özel bir alan","home.title":"Merhaba. Size nasıl yardımcı olabiliriz?",
@@ -614,6 +643,10 @@ tr:{
  "q.urgences.danger":"Acil tehlike altında mısınız?","q.urgences.suicide":"İntihar düşünceleri?","q.urgences.violence":"Şiddet?","q.urgences.isolement":"İzolasyon?","q.urgences.logement":"İstikrarlı barınma?","q.urgences.aide":"Sosyal yardım gerekli?"
 },
 sw:{
+ "help.netOnline":"🌐 Inahitaji Intaneti: tafsiri ya papo hapo, utafutaji wa duka la dawa/daktari/hospitali, kuandika kwa sauti.",
+ "help.netOffline":"✅ Bila Intaneti: maswali, namba za dharura, maudhui yaliyohifadhiwa.",
+ "help.loadGps":"⏳ Utafutaji unaweza kuchukua sekunde chache hadi dakika 2-3. 📍 Washa GPS: «Nitafute» kisha «Ruhusu».",
+ "help.privacyNotice":"🔒 Data yako: inabaki kwenye simu yako (majibu, uchambuzi, PDF, manunuzi). Hutumwa mtandaoni unapoitumia tu: maandishi ya kutafsiri, mji au mahali (OpenStreetMap), sauti (kuandika kwa sauti).",
  tagline:"Afya na ustawi, kwa lugha yako",
  "tab.home":"Mwanzo","tab.phrase":"Sentensi ya daktari","tab.translate":"Mfasiri","tab.mtc":"Tiba ya Kichina","tab.file":"Faili ya PDF","tab.help":"Msaada na dharura",
  "home.eyebrow":"Nafasi kwa ajili yako","home.title":"Habari. Tunawezaje kukusaidia?",
@@ -666,6 +699,10 @@ sw:{
  "q.urgences.danger":"Je, uko hatarini mara moja?","q.urgences.suicide":"Mawazo ya kujiua?","q.urgences.violence":"Vurugu?","q.urgences.isolement":"Kutengwa?","q.urgences.logement":"Makazi thabiti?","q.urgences.aide":"Msaada wa kijamii?"
 },
 pt:{
+ "help.netOnline":"🌐 Requer Internet: tradução automática, busca de farmácias/médicos/hospitais, ditado por voz.",
+ "help.netOffline":"✅ Sem Internet: questionários, números de emergência, conteúdo salvo.",
+ "help.loadGps":"⏳ A busca pode levar de alguns segundos a 2-3 minutos. 📍 Ative o GPS: «Me localizar» e depois «Permitir».",
+ "help.privacyNotice":"🔒 Seus dados: ficam no seu celular (respostas, análise, PDF, compras). Vão para a Internet só quando você usa esses recursos: texto a traduzir, cidade ou localização (OpenStreetMap), voz (ditado).",
  /* PLACEHOLDER PT-BR : base minimale, à faire relire par un locuteur natif. */
  tagline:"Saúde e bem-estar, no seu idioma",
  "tab.home":"Início","tab.phrase":"Frases para o médico","tab.translate":"Traduzir","tab.mtc":"MTC","tab.file":"PDF","tab.help":"Ajuda & emergências",
@@ -676,6 +713,10 @@ pt:{
  "footer.legal":"Protótipo educativo. Medical Traveler não é um dispositivo médico."
 },
 de:{
+ "help.netOnline":"🌐 Erfordert Internet: Sofortübersetzung, Suche nach Apotheken/Ärzten/Krankenhäusern, Sprachdiktat.",
+ "help.netOffline":"✅ Offline: Fragebögen, Notrufnummern, gespeicherte Inhalte.",
+ "help.loadGps":"⏳ Die Suche kann von wenigen Sekunden bis 2-3 Minuten dauern. 📍 GPS aktivieren: «Mein Standort», dann «Zulassen».",
+ "help.privacyNotice":"🔒 Ihre Daten: bleiben auf Ihrem Handy (Antworten, Analyse, PDF, Käufe). Nur bei Nutzung dieser Funktionen wird gesendet: zu übersetzender Text, Stadt oder Standort (OpenStreetMap), Stimme (Diktat).",
  tagline:"Gesundheit und Wohlbefinden, in Ihrer Sprache",
  "tab.home":"Start","tab.phrase":"Arzt-Satz","tab.mtc":"TCM","tab.file":"PDF-Dossier","tab.help":"Hilfe & Notfall",
  "home.title":"Hallo. Wie können wir helfen?",
@@ -684,6 +725,10 @@ de:{
  "footer.legal":"Bildungsprototyp. Medical Traveler ist kein Medizinprodukt."
 },
 ja:{
+ "help.netOnline":"🌐 インターネットが必要：即時翻訳、薬局・医師・病院の検索、音声入力。",
+ "help.netOffline":"✅ オフライン：アンケート、緊急電話番号、キャッシュ済みコンテンツ。",
+ "help.loadGps":"⏳ 検索には数秒から2〜3分かかることがあります。📍 GPSを有効に：「現在地」→「許可」。",
+ "help.privacyNotice":"🔒 あなたのデータ：スマートフォン内に保存されます（回答、分析、PDF、購入記録）。該当機能利用時のみ送信：翻訳するテキスト、都市・位置情報（OpenStreetMap）、音声（音声入力）。",
  tagline:"あなたの言語で、健康とウェルビーイング",
  "tab.home":"ホーム","tab.phrase":"医師へのフレーズ","tab.mtc":"中医学","tab.file":"PDFファイル","tab.help":"ヘルプ・救急",
  "home.title":"こんにちは。どのようにお手伝いしましょうか？",
