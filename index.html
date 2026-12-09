@@ -393,7 +393,7 @@ es:{
  "mtc.eyebrow":"Espacio MTC","mtc.title":"Exploración interactiva de la MTC","mtc.notice":"Este cuestionario explora referencias tradicionales y culturales. No constituye un diagnóstico, tratamiento ni recomendación médica.",
  "mtc.before":"Antes de continuar","mtc.beforeText":"En caso de dolor torácico, dificultad para respirar, pérdida de conocimiento, sangrado, confusión, pulso irregular o ideas suicidas, consulta sin demora o llama a emergencias.",
  "mtc.qTitle":"Cuestionario MTC (23 preguntas)","mtc.btn":"Ver mis referencias exploratorias","mtc.visualTitle":"Visualización","mtc.yinYang":"Equilibrio Yin / Yang",
- "mtc.payTitle":"Análisis en profundidad y pack 5 €","mtc.payNotice":"El análisis estructurado (según el marco v1.1), las 15 fichas de plantas, las 15 fichas de puntos, la guía de consulta y la exportación PDF están incluidos en el pack 5 €.",
+ "mtc.payTitle":"Análisis en profundidad y pack 5 €","mtc.payNotice":"El análisis estructurado (según el marco v1.1), las 15 fichas de plantas, las 15 fichas de puntos, la guía de consulta y la exportación PDF están incluidas en el pack 5 €.",
  "mtc.analyseBtn":"Generar mi análisis en profundidad","mtc.refTitle":"Referencias tradicionales",
  "mtc.refText":"Yin y Yang evocan dinámicas complementarias. El Qi describe una noción tradicional de vitalidad y circulación. Los meridianos y los Cinco Movimientos son modelos simbólicos, no medidas médicas modernas.",
  "mtc.refText2":"Estos conceptos no permiten determinar un estado de salud. Nunca retrase una consulta, un tratamiento prescrito o una urgencia.",
@@ -519,7 +519,7 @@ ary:{
  "q.coeur.douleur":"وجع فالصدر؟","q.coeur.palpitations":"خفقان؟","q.coeur.malaise":"إغماء؟","q.coeur.jambes":"تورم فالرجلين؟","q.coeur.essouff":"ضيق النفس مع المجهود؟","q.coeur.tension":"ضغط الدم؟","q.coeur.antec":"تاريخ قلبي؟",
  "q.neuro.cephalee":"صداع؟","q.neuro.vertige":"دوخة؟","q.neuro.faiblesse":"ضعف فجنب واحد؟","q.neuro.parole":"صعوبة فالهضرة؟","q.neuro.sensib":"تغيرات حسية؟","q.neuro.vision":"تغيرات فالنظر؟","q.neuro.convuls":"تشنجات؟","q.neuro.mem":"الذاكرة / التشويش؟",
  "q.grossesse.enceinte":"واش نتا حامل؟","q.grossesse.allait":"واش كترضعي؟","q.grossesse.regles":"الحيض؟","q.grossesse.douleur":"وجع فالحوض؟","q.grossesse.perte":"إفرازات مهبلية؟","q.grossesse.contraception":"منع الحمل؟","q.grossesse.anteced":"تاريخ نسائي؟",
- "q.antecedents.diabete":"السكري؟","q.antecedents.hypertension":"ضغط الدم العالي؟","q.antecedents.asthme":"الربو؟","q.antecedents.cardio":"مرض فالقلب؟","q.antecedents.cancer":"السرطان؟","q.antecedents.chirurgie":"عمليات؟","q.antecedents.famille":"أمراض فالfamilia؟","q.antecedents.autre":"مرض مزمن آخر؟",
+ "q.antecedents.diabete":"السكري؟","q.antecedents.hypertension":"ضغط الدم العالي؟","q.antecedents.asthme":"الربو؟","q.antecedents.cardio":"مرض فالقلب؟","q.antecedents.cancer":"السرطان؟","q.antecedents.chirurgie":"عمليات؟","q.antecedents.famille":"أمراض فالأسرة؟","q.antecedents.autre":"مرض مزمن آخر؟",
  "q.allergies.medic":"حساسية من الدوا؟","q.allergies.alim":"حساسية من الماكلة؟","q.allergies.autre":"حساسية أخرى؟","q.allergies.reaction":"نوع التفاعل؟",
  "q.medicaments.actuel":"أدوية دابا؟","q.medicaments.dose":"الجرعات؟","q.medicaments.duree":"من إمتى؟","q.medicaments.automed":"علاج ذاتي؟","q.medicaments.plantes":"أعشاب / مكملات؟","q.medicaments.effet":"آثار جانبية؟","q.medicaments.observance":"الالتزام؟",
  "q.mode.tabac":"تدخين؟","q.mode.alcool":"الكحول؟","q.mode.activite":"النشاط البدني؟","q.mode.sommeil":"النعاس؟","q.mode.stress":"الستريس؟","q.mode.alim":"الماكلة؟",
@@ -786,7 +786,8 @@ const MTC_POINTS = [
  ["Poumon","Lieque (LU7), Zhongfu (LU1)",""]
 ];
 const MTC_ELEMENTS = ["Bois","Feu","Terre","Métal","Eau"];
-</script><script>
+</script>
+<script>
 "use strict";
 /* Cadre herbo v1.1 — version résumée pour l'appli (texte intégral dans la version payante) */
 const HERBO_FRAME = {
@@ -870,10 +871,16 @@ const HERBO_GUIDE = [
  "Quels examens ou traitements avez-vous déjà essayés ?",
  "Quelles sont vos attentes et vos questions prioritaires ?"
 ];
-</script><script>
+</script>
+<script>
 "use strict";
 /* ============================================================
-   Medical Traveler — Bloc logique (app)
+   Medical Traveler — Bloc logique v3 (corrigé)
+   REMPLACE intégralement le troisième bloc <script> du fichier.
+   Les deux premiers blocs (I18N + MTC, Cadre herbo) restent inchangés.
+   Correctifs : bug code mort, speak() manquant, numéros d'urgence par pays,
+   recherche POI mondiale (Nominatim + Overpass) + itinéraires,
+   dictée vocale, bannière hors ligne.
    ============================================================ */
 
 const $ = id => document.getElementById(id);
@@ -917,13 +924,9 @@ function applyI18n(){
     });
     if ($("language")) $("language").value = LANG;
   });
-  if (LANG === "fr") {
-    safe(renderPhraseSections);
-    safe(renderMTC);
-  } else {
-    safe(translateOptionsInBackground);
-  }
-  safe(translateFixedFormOptions);
+  safe(renderPhraseSections);
+  safe(renderMTC);
+  safe(translateOptionsInBackground);
   if (window._lastPhrase) safe(createPhrase);
   if (window._lastMTC) safe(showMTC);
   if ($("cadreContent") && !$("cadreContent").hidden) safe(renderCadre);
@@ -976,19 +979,35 @@ function fillLangSelects(){
   });
   if ($("phrasePatientLang")) $("phrasePatientLang").value = LANG;
   if ($("phraseDoctorLang")) $("phraseDoctorLang").value = "en";
-  if ($("patientLanguage")) $("patientLanguage").value = "en";
-  if ($("doctorLanguage")) $("doctorLanguage").value = "en";
 }
 
-
-
+/* ===== Numéros d'urgence vérifiés — aucun défaut français ===== */
 const NUM = {
-  FR:{u:"15 ou 112",p:"18",pol:"17"}, SN:{u:"1515",p:"18"}, MA:{u:"14 ou 112",p:"15",pol:"19"},
-  ML:{u:"15 ou 112",p:"18"}, CI:{u:"14 ou 112",p:"18",pol:"17"}, CM:{u:"112",p:"17",pol:"17"},
-  TR:{u:"112"}, KE:{u:"999"}, TZ:{u:"112"}, INT:{u:"112"}
+  FR:{u:"15 ou 112",p:"18",pol:"17"},
+  SN:{u:"1515 (SOS Médecins)",p:"18",pol:"17"},
+  MA:{u:"15 ou 112",p:"15",pol:"19"},
+  ML:{u:"15 ou 112",p:"18",pol:"17"},
+  CI:{u:"185 (SAMU)",p:"180",pol:"170"},
+  CM:{u:"112 (SAMU)",p:"118",pol:"117"},
+  TR:{u:"112",p:"112",pol:"112"},
+  KE:{u:"999 ou 112",p:"999",pol:"999"},
+  TZ:{u:"112 ou 114",p:"112",pol:"112"},
+  INT:{u:"112 (Europe)"}
 };
+function normalizeCountrySelect(){
+  const c = $("country"); if (!c) return;
+  if (![...c.options].some(o=>o.value==="INT")){
+    const o = document.createElement("option");
+    o.value = "INT";
+    c.insertBefore(o, c.firstChild);
+  }
+  const intOpt = [...c.options].find(o=>o.value==="INT");
+  uiTr("Autre international", LANG).then(x=>{ if (intOpt && x) intOpt.textContent = x; });
+  if (!c.dataset.userChosen) c.value = "INT";
+}
 async function updateEmergency(){
   const c = $("country"); if (!c) return;
+  normalizeCountrySelect();
   const n = NUM[c.value] || NUM.INT;
   const emergency = await uiTr("Urgences", LANG);
   const fire = await uiTr("Pompiers", LANG);
@@ -996,10 +1015,81 @@ async function updateEmergency(){
   let s = emergency + " : " + n.u;
   if (n.p) s += " · " + fire + " : " + n.p;
   if (n.pol) s += " · " + police + " : " + n.pol;
+  if (c.value === "INT") s += " · " + await uiTr("Vérifiez le numéro local avant de voyager.", LANG);
   if ($("emergencyNumbers")) $("emergencyNumbers").textContent = s;
 }
 
-/* Sections phrase */
+/* ===== Géolocalisation fiable ===== */
+let lastPos = null;
+function locateUser(){
+  const st = $("geoStatus"), er = $("geoError");
+  if (er) er.textContent = "";
+  if (!("geolocation" in navigator)){ if (st) st.textContent = "⚠️ " + t("help.noGeo"); return; }
+  if (st) st.textContent = "…";
+  navigator.geolocation.getCurrentPosition(
+    p => { lastPos = {lat:p.coords.latitude, lon:p.coords.longitude};
+           if (st) st.textContent = "✅ " + lastPos.lat.toFixed(4) + ", " + lastPos.lon.toFixed(4); },
+    e => { if (st) st.textContent = "";
+           if (er) er.textContent = "⚠️ " + (e.code===1 ? "Permission refusée." : e.code===3 ? "Délai dépassé." : "Position indisponible."); },
+    {enableHighAccuracy:true, timeout:15000, maximumAge:60000}
+  );
+}
+
+/* ===== Recherche mondiale : Nominatim (géocodage) + Overpass (POI) ===== */
+async function geocode(q){
+  const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(q), {headers:{"Accept-Language":LANG}});
+  const d = await r.json();
+  return d[0] ? {lat:+d[0].lat, lon:+d[0].lon, name:d[0].display_name} : null;
+}
+async function findPOI(type, lat, lon){
+  const tags = {pharmacy:"amenity=pharmacy", doctor:"amenity=doctors", hospital:"amenity=hospital"};
+  const q = `[out:json][timeout:25];nwr[${tags[type]}](around:3000,${lat},${lon});out center 30;`;
+  const r = await fetch("https://overpass-api.de/api/interpreter", {method:"POST", body:"data="+encodeURIComponent(q)});
+  const d = await r.json();
+  return (d.elements||[]).map(e=>{
+    const la = e.lat ?? e.center?.lat, lo = e.lon ?? e.center?.lon;
+    const name = e.tags?.name || e.tags?.["name:en"] || "(sans nom)";
+    const addr = [e.tags?.["addr:housenumber"], e.tags?.["addr:street"], e.tags?.["addr:city"]].filter(Boolean).join(" ");
+    const phone = e.tags?.phone || e.tags?.["contact:phone"] || e.tags?.["emergency:phone"];
+    return {name, addr, phone, la, lo};
+  }).filter(x=>x.la);
+}
+function renderPOI(list, lat, lon){
+  const box = $("geoResults"); if (!box) return;
+  if (!list.length){ box.innerHTML = `<p class="notice">—</p>`; return; }
+  box.innerHTML = list.slice(0,12).map(p=>`
+    <div class="card" style="padding:12px">
+      <strong>${esc(p.name)}</strong>
+      ${p.addr?`<div class="notice">${esc(p.addr)}</div>`:""}
+      ${p.phone?`<div class="notice">☎ ${esc(p.phone)}</div>`:""}
+      <a class="secondary" style="display:inline-block;margin-top:6px;text-decoration:none;padding:8px 12px;border-radius:10px"
+         target="_blank" rel="noopener"
+         href="https://www.openstreetmap.org/directions?from=${lat},${lon}&to=${p.la},${p.lo}">
+         🧭 ${esc(t("help.directions") || "Itinéraire")}</a>
+    </div>`).join("");
+}
+async function places(type){
+  const st = $("geoStatus"), er = $("geoError");
+  if (er) er.textContent = "";
+  try {
+    let pos = lastPos;
+    if (!pos){
+      const q = $("place").value.trim();
+      if (!q){ $("place").focus(); return; }
+      pos = await geocode(q);
+      if (!pos){ if (er) er.textContent = "⚠️ " + (t("help.notFound") || "Adresse introuvable."); return; }
+    }
+    if (st) st.textContent = "…";
+    const list = await findPOI(type, pos.lat, pos.lon);
+    renderPOI(list, pos.lat, pos.lon);
+    if (st) st.textContent = "";
+  } catch(e){
+    if (st) st.textContent = "";
+    if (er) er.textContent = "⚠️ " + (t("help.offline") || "Recherche en ligne indisponible. Vérifiez votre connexion.");
+  }
+}
+
+/* ===== Sections phrase ===== */
 const PHRASE_SECTIONS = [
  {id:"douleur", q:[
    {k:"zone", o:["Tête","Cou / nuque","Poitrine","Ventre","Dos","Bras / main","Jambe / pied","Autre"]},
@@ -1112,25 +1202,6 @@ const PHRASE_SECTIONS = [
  ]}
 ];
 
-function renderPhraseSections(){
-  const box = $("phraseSections");
-  if (!box) return;
-  const prev = {};
-  box.querySelectorAll("select[data-k]").forEach(s=>{ if (s.value) prev[s.dataset.k] = s.value; });
-  let h = "";
-  PHRASE_SECTIONS.forEach((s,i)=>{
-    h += `<details ${i===0?"open":""}><summary><strong>${esc(t("sec."+s.id))}</strong></summary>`;
-    s.q.forEach(q=>{
-      const key = s.id+"_"+q.k;
-      const lk = "q."+s.id+"."+q.k;
-      h += `<label>${esc(t(lk))}</label>${LANG!=='fr' ? `<small class="frs">${esc(I18N.fr[lk]||lk)}</small>` : ""}<select data-k="${key}"><option value="">—</option>${q.o.map(o=>`<option value="${esc(o)}">${esc(optLabel(o))}</option>`).join("")}</select>`;
-    });
-    h += `</details>`;
-  });
-  box.innerHTML = h;
-  box.querySelectorAll("select[data-k]").forEach(s=>{ if (prev[s.dataset.k]) s.value = prev[s.dataset.k]; });
-}
-
 function collectPhraseAnswers(){
   const out = {};
   document.querySelectorAll("#phraseSections select").forEach(s=>{
@@ -1139,18 +1210,7 @@ function collectPhraseAnswers(){
   return out;
 }
 
-function buildPhraseSource(){
-  const a = collectPhraseAnswers();
-  const lines = [];
-  Object.keys(a).forEach(k=>{
-    const label = t("q."+k.replace("_","."));
-    lines.push(`${label} : ${a[k]}`);
-  });
-  const free = $("phraseFree")?.value.trim();
-  if (free) free.split("\n").forEach(l=>{ if(l.trim()) lines.push(l.trim()); });
-  return lines.join("\n");
-}
-
+/* ===== Traduction : bug « code mort » supprimé, fonction propre ===== */
 async function translateText(text, src, dst){
   if (!text) return "";
   if (src === dst) return text;
@@ -1158,7 +1218,6 @@ async function translateText(text, src, dst){
   if (local) return local;
   const apiLang = code => ({ary:"ar",zh:"zh-CN",en:"en",sw:"sw",wo:"wo"}[code] || code);
   const from = apiLang(src), to = apiLang(dst);
-  // First try a multilingual service that supports Wolof, then use MyMemory as fallback.
   try {
     const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl="+encodeURIComponent(from)+"&tl="+encodeURIComponent(to)+"&dt=t&q="+encodeURIComponent(text);
     const r = await fetch(url);
@@ -1176,43 +1235,6 @@ async function translateText(text, src, dst){
     if (translated && translated !== text) return translated;
   } catch(e) {}
   return text;
-  /* Traduction des options avec cache local */
-/* Traduction des options avec cache local */
-const OPTC = (()=>{ try{ return JSON.parse(localStorage.getItem("medical-traveler-opt-v2")||"{}"); }catch{ return {}; } })();
-function saveOpt(){ try{ localStorage.setItem("lya-opt", JSON.stringify(OPTC)); }catch(e){} }
-function optLabel(o){ return OPTC[LANG+"|"+o] || o; }   // synchrone : cache ou français
-const NUMERIC_RE = /^[0-9<>≤≥+\s/%.°–—-]+$/;            // on ne traduit pas les nombres
-async function optTr(txt, lang){
-  if (lang === "fr" || !txt || NUMERIC_RE.test(txt)) return txt;
-  const k = lang + "|" + txt;
-  if (OPTC[k]) return OPTC[k];
-  let tr = txt;
-  try { tr = await translateText(txt, "fr", lang) || txt; } catch(e){}
-  if (tr && tr !== txt){ OPTC[k] = tr; saveOpt(); }
-  return tr;
-}
-
-/* Traduction en arrière-plan, 4 à la fois, puis un seul rafraîchissement */
-let optBusy = false;
-async function translateOptionsInBackground(){
-  if (LANG === "fr" || optBusy) return;
-  const todo = new Set();
-  PHRASE_SECTIONS.forEach(s=>s.q.forEach(q=>q.o.forEach(o=>{
-    if (!OPTC[LANG+"|"+o] && !NUMERIC_RE.test(o)) todo.add(o);
-  })));
-  MTC_QUESTIONS.forEach(q=>q.o.forEach(o=>{
-    if (!OPTC[LANG+"|"+o[0]] && !NUMERIC_RE.test(o[0])) todo.add(o[0]);
-  }));
-  const arr = [...todo];
-  if (!arr.length) return;
-  optBusy = true;
-  let idx = 0;
-  const worker = async ()=>{ while (idx < arr.length){ await optTr(arr[idx++], LANG); } };
-  try { await Promise.all([worker(),worker(),worker(),worker()]); } catch(e){}
-  optBusy = false;
-  safe(renderPhraseSections);
-  safe(renderMTC);
-}
 }
 
 function localTranslate(text, src, dst){
@@ -1228,18 +1250,6 @@ function localTranslate(text, src, dst){
   return null;
 }
 
-/* Phrase : chaque bloc est écrit dans SA langue (patient / médecin) */
-function optTx(v, lang){ const k = "opt." + v; return (I18N[lang] && I18N[lang][k]) || v; }
-async function linesIn(lang, answers, free){
-  const out = [];
-  for (const k of Object.keys(answers)){
-    const key = "q." + k.replace("_", ".");
-    const label = (I18N[lang] && I18N[lang][key]) || I18N.fr[key] || key;
-    out.push(label + " : " + optTx(answers[k], lang));
-  }
-  for (const f of free){ out.push(lang === "fr" ? f : await translateText(f, "fr", lang)); }
-  return out;
-}
 async function createPhrase(){
   const src = $("phrasePatientLang").value;
   const dst = $("phraseDoctorLang").value;
@@ -1253,6 +1263,13 @@ async function createPhrase(){
   const srcLines = await linesIn(src, answers, free, src);
   const dstLines = await linesIn(dst, answers, free, src);
   $("phraseStatus").textContent = "";
+  if (src !== dst && srcLines.join("\n") === dstLines.join("\n")){
+    $("phraseStatus").textContent = "⚠️ " + (t("tr.warning") || "Traduction en ligne indisponible. Vérifiez votre connexion.");
+  }
+  if ((src === "wo" || dst === "wo") && src !== dst){
+    $("phraseStatus").textContent = ($("phraseStatus").textContent ? $("phraseStatus").textContent + " " : "") +
+      "⚠️ " + await uiTr("Traduction en wolof non garantie : faites relire.", LANG);
+  }
   const res = {src, dst, answers, srcLines, dstLines};
   window._lastPhrase = res;
   $("phraseResultat").innerHTML = `
@@ -1263,10 +1280,8 @@ async function createPhrase(){
   return res;
 }
 
-/* Traducteur autonome retiré : la traduction reste intégrée à la phrase bilingue. */
 function isUnlocked(){ try { return localStorage.getItem("lya-unlocked") === "1"; } catch(e){ return false; } }
 
-/* Déblocage */
 function checkUnlock(){
   const params = new URLSearchParams(location.search);
   if (params.get("unlocked") === "1"){
@@ -1314,39 +1329,6 @@ async function renderCadre(){
   for (const g of HERBO_GUIDE) h += `<li>${esc(await tr(g))}</li>`;
   h += `</ul><p class="notice">${esc(await tr("Cette analyse est éducative et exploratoire. Elle ne constitue pas un diagnostic, une prescription ou un avis médical professionnel. Consultez un professionnel de santé qualifié."))}</p>`;
   box.innerHTML = h;
-}
-
-/* MTC */
-function renderMTC(){
-  const box = $("questionsMtc");
-  if (!box) return;
-  let h = "", last = 0;
-  MTC_QUESTIONS.forEach((q,i)=>{
-    if (q.l !== last){
-      const lvlKey = "mtc.lvl."+q.l;
-      const lvlText = t(lvlKey);
-      h += `<div class="lvl">${esc(lvlText === lvlKey ? (MTC_LEVELS[q.l]||"") : lvlText)}</div>`;
-      last = q.l;
-    }
-    const qKey = "mtc.q."+i;
-    const qText = t(qKey);
-    const qFinal = (qText === qKey) ? q.q : qText;
-    h += `<label><strong>${i+1}. ${esc(qFinal)}</strong></label>
-      <div class="mtc-multi">${q.o.map((o,j)=>`<label class="choice"><input type="checkbox" data-q="${i}" data-j="${j}"> <span>${esc(optLabel(o[0]))}</span></label>`).join("")}</div>`;
-  });
-  box.innerHTML = h;
-}
-
-function computeMTC(){
-  const sc = {}, fl = new Set();
-  if (!MTC_QUESTIONS) return {sc, fl, top:[]};
-  MTC_QUESTIONS.forEach((q,i)=>{
-    const el = $(`mtc-${i}`); if (!el) return;
-    const o = q.o[+el.value];
-    (o[1]||"").split(",").filter(Boolean).forEach(k=> sc[k] = (sc[k]||0)+1);
-    if (o[2]) fl.add(o[2]);
-  });
-  return {sc, fl, top: Object.entries(sc).sort((a,b)=>b[1]-a[1])};
 }
 
 async function renderRadar(top){
@@ -1455,15 +1437,88 @@ async function generateAnalyse(){
   $("analyseResult").innerHTML = h;
 }
 
-/* Export PDF retiré : le résumé bilingue est désormais intégré à « Phrase pour le médecin ». */
+/* ===== Lecture vocale : fonction speak() qui manquait ===== */
+function speak(text, lang){
+  if (!text || !text.trim()) return;
+  if (!("speechSynthesis" in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = VOICE[lang] || lang;
+    speechSynthesis.speak(u);
+  } catch(e){}
+}
+
+/* ===== Bannière hors ligne ===== */
+function netBanner(){
+  let b = $("netBanner");
+  if (!b){
+    b = document.createElement("div");
+    b.id = "netBanner";
+    b.className = "notice error";
+    document.querySelector(".shell")?.prepend(b);
+  }
+  b.textContent = navigator.onLine ? "" :
+    "⚠️ " + (t("tr.warning") || "Hors ligne : traduction, recherche de professionnels et dictée en ligne indisponibles. Les questionnaires et les phrases déjà créées fonctionnent.");
+}
+window.addEventListener("online", netBanner);
+window.addEventListener("offline", netBanner);
+
+/* ===== Dictée vocale (Web Speech API) ===== */
+let recog = null, dictating = false;
+function initDictation(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const anchor = $("phraseFree");
+  if (!SR || !anchor) return;
+  let btn = $("btnDictate");
+  if (!btn){
+    btn = document.createElement("button");
+    btn.id = "btnDictate";
+    btn.className = "secondary";
+    btn.type = "button";
+    btn.style.marginTop = "8px";
+    anchor.after(btn);
+    const st = document.createElement("div");
+    st.id = "dictateStatus";
+    st.className = "notice";
+    btn.after(st);
+  }
+  btn.textContent = "🎤 " + (t("phrase.dictate") || "Dicter mon texte");
+  btn.onclick = ()=>{
+    if (dictating){ recog.stop(); return; }
+    recog = new SR();
+    const lang = ($("phrasePatientLang")?.value || LANG);
+    const map = {ary:"ar-MA", wo:"fr-FR"};
+    recog.lang = map[lang] || ({fr:"fr-FR",en:"en-US",es:"es-ES",ar:"ar-SA",zh:"zh-CN",tr:"tr-TR",sw:"sw-KE"}[lang] || "en-US");
+    recog.interimResults = true;
+    recog.continuous = true;
+    let base = $("phraseFree").value;
+    const status = $("dictateStatus");
+    recog.onstart = ()=>{ dictating = true; btn.textContent = "⏹ " + (t("phrase.stopDictate") || "Arrêter la dictée"); if (status) status.textContent = "🎤 …"; };
+    recog.onresult = e=>{
+      let fin = "", part = "";
+      for (let i=e.resultIndex; i<e.results.length; i++){
+        if (e.results[i].isFinal) fin += e.results[i][0].transcript;
+        else part += e.results[i][0].transcript;
+      }
+      $("phraseFree").value = (base + " " + fin).trim() + (part ? " " + part : "");
+      if (status) status.textContent = "🎤 " + part;
+    };
+    recog.onerror = e=>{ if (status) status.textContent = "⚠️ Micro : " + e.error; };
+    recog.onend = ()=>{ dictating = false; btn.textContent = "🎤 " + (t("phrase.dictate") || "Dicter mon texte"); if (status) status.textContent = ""; };
+    try { recog.start(); } catch(e){ if (status) status.textContent = "⚠️ " + e.message; }
+  };
+}
 
 function init(){
   safe(initTheme);
   safe(initTabs);
   safe(fillLangSelects);
+  safe(normalizeCountrySelect);
   safe(updateEmergency);
   safe(checkUnlock);
   safe(applyI18n);
+  safe(netBanner);
 
   const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
   on("themeToggle", "click", toggleTheme);
@@ -1474,43 +1529,32 @@ function init(){
     try { localStorage.setItem("medical-traveler-language", LANG); } catch(err){}
     safe(applyI18n);
     safe(updateEmergency);
-    });
-  on("urgentButton", "click", ()=> alert("En cas de danger immédiat, appelez les urgences locales. En France : 15 ou 112."));
+    safe(initDictation);
+  });
+  on("urgentButton", "click", async ()=>{
+    const n = (NUM[$("country")?.value] || NUM.INT).u;
+    alert(await uiTr("En cas de danger immédiat, appelez les urgences locales.", LANG) + " — " + n);
+  });
   on("btnPhrase", "click", createPhrase);
   on("phraseSpeakPatient", "click", ()=> speak($("phraseSrcText")?.textContent||"", $("phrasePatientLang").value));
   on("phraseSpeakDoctor", "click", ()=> speak($("phraseDstText")?.textContent||"", $("phraseDoctorLang").value));
   on("btnMtc", "click", showMTC);
   on("btnAnalyse", "click", generateAnalyse);
-  on("btnLocate", "click", ()=> places("pharmacy"));
+  on("btnLocate", "click", locateUser);
   document.querySelectorAll("[data-type]").forEach(b=> b.onclick = ()=> places(b.dataset.type));
-  on("country", "change", updateEmergency);
-  on("searchPlace", "click", ()=>{
-    const x = $("place").value.trim();
-    if (!x) return $("place").focus();
-    open("https://www.openstreetmap.org/search?query="+encodeURIComponent($("service").value+" "+x),"_blank","noopener");
-  });
-  const tally = "https://tally.so/r/REMPLACER_PAR_VOTRE_FORM";
-  on("btnRate", "click", ()=> open(tally + "?type=note", "_blank"));
-  on("btnComment", "click", ()=> open(tally + "?type=commentaire", "_blank"));
+  on("country", "change", ()=>{ const c=$("country"); if (c) c.dataset.userChosen = "1"; updateEmergency(); });
+  on("searchPlace", "click", ()=> places($("service").value));
+  safe(initDictation);
 
   if ("serviceWorker" in navigator){
     navigator.serviceWorker.register("sw.js").catch(()=>{});
   }
 }
 
-
-/* ===== Ajouts : écran de langue, triage, Montrer au médecin, partage, inversion ===== */
+/* ===== Écran de langue, Montrer au médecin, partage, inversion ===== */
 const GATE_LANGS = [["fr","Français"],["en","English"],["es","Español"],["ar","العربية"],["ary","الدارجة المغربية"],["zh","中文"],["tr","Türkçe"],["sw","Kiswahili"],["wo","Wolof"]];
-const TRI = {
- fr:{t:"🚨 Triage",flagsT:"Signes d'alerte",flags:["Douleur ou oppression thoracique","Difficulté à respirer","Perte de connaissance / confusion","Convulsions","Saignement abondant","Idées suicidaires"],txt:"Décrivez avec vos mots",go:"Obtenir une orientation",r0:"🔴 Consultation urgente conseillée",r0m:"Appelez les urgences ou consultez sans attendre.",r1:"🟠 À surveiller",r1m:"Consultez si cela persiste ou s'aggrave.",r2:"🟢 Aucun signe d'alerte évident",r2m:"Si les symptômes persistent, consultez un professionnel.",num:"Urgences : 15 ou 112",note:"Ce module ne pose pas de diagnostic."},
- en:{t:"🚨 Triage",flagsT:"Warning signs",flags:["Chest pain or tightness","Difficulty breathing","Loss of consciousness / confusion","Seizures","Heavy bleeding","Suicidal thoughts"],txt:"Describe in your own words",go:"Get guidance",r0:"🔴 Urgent consultation advised",r0m:"Call emergency services or seek care now.",r1:"🟠 Keep watching",r1m:"See a professional if it persists or worsens.",r2:"🟢 No obvious warning sign",r2m:"If symptoms persist, see a professional.",num:"Emergency: 112",note:"This module does not diagnose."},
- es:{t:"🚨 Triaje",flagsT:"Señales de alerta",flags:["Dolor u opresión torácica","Dificultad para respirar","Pérdida de conocimiento / confusión","Convulsiones","Sangrado abundante","Ideas suicidas"],txt:"Describa con sus palabras",go:"Obtener orientación",r0:"🔴 Consulta urgente recomendada",r0m:"Llame a urgencias o consulte sin demora.",r1:"🟠 A vigilar",r1m:"Consulte si persiste o empeora.",r2:"🟢 Ninguna señal de alerta evidente",r2m:"Si los síntomas persisten, consulte.",num:"Emergencias: 112",note:"Este módulo no diagnostica."},
- ar:{t:"🚨 الفرز",flagsT:"علامات الإنذار",flags:["ألم أو ضغط في الصدر","صعوبة في التنفس","فقدان الوعي / ارتباك","تشنجات","نزيف غزير","أفكار انتحارية"],txt:"صف بكلماتك",go:"الحصول على توجيه",r0:"🔴 يُنصح باستشارة عاجلة",r0m:"اتصل بالطوارئ أو استشر فورًا.",r1:"🟠 يجب المراقبة",r1m:"استشر إذا استمر الأمر أو ساء.",r2:"🟢 لا توجد علامة إنذار واضحة",r2m:"إذا استمرت الأعراض استشر مختصًا.",num:"الطوارئ: 112",note:"هذا القسم لا يشخّص."}
-};
-const trL = l => TRI[l] || TRI.en;
 const SHOWL = {fr:["👨‍⚕️ Montrer au médecin","📤 Partager le texte","⇅ Inverser patient / médecin"],en:["👨‍⚕️ Show to doctor","📤 Share text","⇅ Swap patient / doctor"],es:["👨‍⚕️ Mostrar al médico","📤 Compartir texto","⇅ Invertir paciente / médico"],ar:["👨‍⚕️ عرض على الطبيب","📤 مشاركة النص","⇅ تبديل المريض / الطبيب"]};
-const OPEN_L = {fr:["Ouvert","Fermé","Horaires inconnus"],en:["Open","Closed","Hours unknown"],es:["Abierto","Cerrado","Horario desconocido"],ar:["مفتوح","مغلق","المواعيد غير معروفة"]};
-const ALERT_TXT = {fr:"⚠️ Une réponse peut indiquer une urgence. Appelez les secours (15 ou 112).",en:"⚠️ One answer may mean an emergency. Call emergency services (112).",es:"⚠️ Una respuesta puede indicar una urgencia. Llame a emergencias (112).",ar:"⚠️ قد تدل إحدى الإجابات على حالة طارئة. اتصل بالإسعاف (112)."};
+const ALERT_TXT = {fr:"⚠️ Une réponse peut indiquer une urgence. Appelez les secours.",en:"⚠️ One answer may mean an emergency. Call emergency services.",es:"⚠️ Una respuesta puede indicar una urgencia. Llame a emergencias.",ar:"⚠️ قد تدل إحدى الإجابات على حالة طارئة. اتصل بالطوارئ."};
 const COPIED_TXT = {fr:"Texte copié.",en:"Text copied.",es:"Texto copiado.",ar:"تم نسخ النص."};
 const dirOf = l => (l === "ar" || l === "ary") ? "rtl" : "ltr";
 const pick = (obj, l) => obj[l] || obj.en;
@@ -1525,17 +1569,6 @@ async function uiTr(text, lang = LANG, source = "fr"){
     try { localStorage.setItem("medical-traveler-ui-cache-v2", JSON.stringify(MEDICAL_TRAVELER_UI_CACHE)); } catch(e){}
   }
   return translated || text;
-}
-async function translateFixedFormOptions(){
-  for (const id of ["painDuration","painType"]){
-    const select = $(id);
-    if (!select) continue;
-    for (const option of select.querySelectorAll("option[data-fr]")){
-      const canonical = option.dataset.fr;
-      option.textContent = LANG === "fr" ? canonical : await uiTr(canonical, LANG);
-      option.value = canonical;
-    }
-  }
 }
 function chooseLang(code){
   const sel = $("language"); sel.value = code; sel.dispatchEvent(new Event("change"));
@@ -1605,7 +1638,8 @@ function extraInit(){
 }
 document.addEventListener("DOMContentLoaded", extraInit);
 document.addEventListener("DOMContentLoaded", init);
-/* ================= MEDICAL_TRAVELER FIX v2 (bloc autonome) ================= */
+
+/* ===== Traduction des options avec cache ===== */
 const MEDICAL_TRAVELER_OPTC = (()=>{ try{ return JSON.parse(localStorage.getItem("medical-traveler-opt-v2")||"{}"); }catch{ return {}; } })();
 function lyaSaveOpt(){ try{ localStorage.setItem("medical-traveler-opt-v2", JSON.stringify(MEDICAL_TRAVELER_OPTC)); }catch(e){} }
 const MEDICAL_TRAVELER_NUM_RE = /^[0-9<>≤≥+\s/%.°–—-]+$/;
@@ -1718,7 +1752,6 @@ function computeMTC(){
   return { sc, fl, top: Object.entries(sc).sort((a,b)=>b[1]-a[1]) };
 }
 
-/* Phrase bilingue : les réponses cochées sont traduites proprement dans chaque langue */
 async function linesIn(lang, answers, free, freeSource = $("phrasePatientLang")?.value || LANG){
   const out = [];
   for (const k of Object.keys(answers)){
@@ -1749,7 +1782,6 @@ async function linesIn(lang, answers, free, freeSource = $("phrasePatientLang")?
     translateOptionsInBackground();
   });
 })();
-/* ================= FIN MEDICAL_TRAVELER FIX v2 ================= */  
 </script>
 </body>
 </html>
