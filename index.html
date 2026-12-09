@@ -100,7 +100,8 @@ button.danger{background:#fff1f0;color:var(--red);border:1px solid #f0c9c6;borde
     <option value="fr">Français</option>
     <option value="es">Español</option>
     <option value="ar">العربية</option>
-    <option value="ary">الدارجة المغربية</option>
+    <option value="ur">اردو (پاکستان)</option>
+    <option value="fa">فارسی</option>
     <option value="zh">中文</option>
     <option value="tr">Türkçe</option>
     <option value="sw">Kiswahili</option>
@@ -222,8 +223,19 @@ button.danger{background:#fff1f0;color:var(--red);border:1px solid #f0c9c6;borde
     <p class="eyebrow" data-i18n="help.eyebrow">Accès aux soins</p>
     <h1 data-i18n="help.title">Trouver le bon interlocuteur</h1>
     <p class="notice" data-i18n="help.notice">La géolocalisation est optionnelle et nécessite votre autorisation. Les horaires proviennent d'OpenStreetMap et peuvent être incomplets.</p>
-    <p class="notice" data-i18n="help.netNotice">🌐 Nécessitent une connexion Internet : traduction à la volée, traduction des questions et réponses, recherche de pharmacies/médecins/hôpitaux, dictée en ligne. ✅ Fonctionnent hors ligne : questionnaires, numéros d'urgence, phrases déjà traduites et mises en cache.</p>
-    <p class="notice" data-i18n="help.loadNotice">⏳ La recherche de professionnels de santé peut prendre de quelques secondes à 2-3 minutes dans les zones mal couvertes. Autorisez la géolocalisation (GPS) pour un résultat plus rapide et plus précis.</p>
+    <div style="background:#fff3e0;border:2px solid #ef6c00;border-radius:12px;padding:12px;margin:10px 0;font-weight:700;line-height:1.6">
+      🌐 <strong>Nécessitent une connexion Internet :</strong> traduction à la volée (questions, réponses, phrases médecin), recherche de pharmacies / médecins / hôpitaux (OpenStreetMap), dictée vocale en ligne.<br>
+      ✅ <strong>Fonctionnent sans Internet :</strong> questionnaires MTC et santé, numéros d'urgence, phrases déjà traduites et mises en cache.
+    </div>
+    <div style="background:#fff8e1;border:2px solid #f9a825;border-radius:12px;padding:12px;margin:10px 0;font-weight:700;line-height:1.6">
+      ⏳ <strong>Attention : la recherche de professionnels de santé peut prendre de quelques secondes à 2-3 minutes.</strong><br>
+      📍 <strong>Autorisez ou activez le GPS</strong> de votre téléphone (bouton « Me localiser » ci-dessous, puis « Autoriser » quand le navigateur le demande) pour un résultat plus rapide et plus précis.
+    </div>
+    <div style="background:#e8f5e9;border:2px solid #2e7d32;border-radius:12px;padding:12px;margin:10px 0;line-height:1.6">
+      🔒 <strong>Vos données</strong><br>
+      <strong>Restent dans votre smartphone</strong> (jamais envoyées) : vos réponses aux questionnaires santé et MTC, vos repères exploratoires, l'analyse approfondie, le PDF généré, votre statut d'achat.<br>
+      <strong>Envoyées sur Internet</strong> (uniquement quand vous utilisez ces fonctions) : le texte à traduire vers le service de traduction en ligne ; la ville ou la position GPS vers OpenStreetMap pour trouver des professionnels à proximité ; votre voix vers le service de dictée du navigateur quand vous dictez.
+    </div>
   </div>
   <div class="card">
     <button id="btnLocate" class="primary full" data-i18n="help.locate">Me localiser</button>
@@ -477,57 +489,25 @@ ar:{
  "q.mode.tabac":"تدخين؟","q.mode.alcool":"كحول؟","q.mode.activite":"نشاط بدني؟","q.mode.sommeil":"النوم؟","q.mode.stress":"التوتر؟","q.mode.alim":"التغذية؟",
  "q.urgences.danger":"هل أنت في خطر فوري؟","q.urgences.suicide":"أفكار انتحارية؟","q.urgences.violence":"عنف؟","q.urgences.isolement":"عزلة؟","q.urgences.logement":"سكن مستقر؟","q.urgences.aide":"مساعدة اجتماعية؟"
 },
-ary:{
- tagline:"الصحة والعافية، بلغتك",
- "tab.home":"الرئيسية","tab.phrase":"جملة للطبيب","tab.translate":"المترجم","tab.mtc":"الطب الصيني","tab.file":"ملف PDF","tab.help":"مساعدة واستعجال",
- "home.eyebrow":"مساحة ليك","home.title":"سلام. كيفاش نقدرو نعاونوك؟",
- "home.notice":"ليا كتعاونك توصف حالتك وتحضّر جملة لمختص وتلقى إرشادات. ما كتشخّصش وما كتعوّضش مختص صحي.",
- "home.urgentTitle":"محتاج مساعدة مستعجلة؟","home.urgentText":"إلا كان وجع فالصدر، صعوبة فالتنفس، غيبوبة، تشنجات، نزيف بزاف، تشويش ولا أفكار الانتحار، عيّط دغيا للاستعجال.",
- "home.urgentBtn":"شوف تعليمات الاستعجال","home.footer":"ليا كتعلّم وكتوجّه. ما كتشخّصش، ما كتوصفش الدوا، وعمرها ما كتعوّض خدمات الاستعجال.",
- "tile.phrase":"جملة للطبيب","tile.phraseSub":"نشرح حالتي","tile.translate":"المترجم","tile.translateSub":"كتابة، إملاء، سمع",
- "tile.mtc":"اكتاشف الطب الصيني","tile.mtcSub":"معلومات تقليدية","tile.file":"ملف PDF","tile.fileSub":"نحضّر للفحص عند الطبيب",
- "tile.help":"مساعدة واستعجال","tile.helpSub":"الصيدلية، الطبيب، السبيطار","tile.unlock":"فتح حزمة 5 €","tile.unlockSub":"إطار الأعشاب + بطاقات + تحليل",
- "phrase.eyebrow":"التواصل","phrase.title":"جملة للطبيب","phrase.notice":"جاوب على الأسئلة المفيدة، ومن بعد خد جملة واضحة بالجوج لغات، وحدة تحت الأخرى.",
- "phrase.patientLang":"لغتي","phrase.doctorLang":"لغة الطبيب","phrase.free":"سؤال شخصي (اختياري، سؤال فكل سطر)",
- "phrase.create":"دير ليا الجملة","phrase.speakPatient":"🔊 سمع بلغتي","phrase.speakDoctor":"🔊 سمع الترجمة",
- "phrase.source":"الجملة المصدر","phrase.translation":"الترجمة",
- "tr.eyebrow":"الترجمة والصوت","tr.title":"المترجم","tr.notice":"ترجم جملة، سمعها ولا أملاها. 5 محاولات مجانية فالنهار. افتح اللامحدود ب 5 €.",
- "tr.src":"لغتي","tr.dst":"اللغة اللي بغيتي","tr.text":"النص اللي غادي تترجم","tr.translate":"ترجم","tr.speakSrc":"🔊 سمع الجملة ديالي","tr.speakDst":"🔊 سمع الترجمة",
- "tr.placeholder":"الترجمة غادي تبان هنا.","tr.copy":"نسخ الترجمة","tr.warning":"الترجمة الآلية يمكن يكون فيها أخطاء. إلا كان استعجال، عيّط مباشرة للاستعجال.",
- "pay.title":"حزمة 5 € — فتح مرة وحدة","pay.feature":"الوظيفة","pay.free":"مجاني","pay.paid":"5 €",
- "pay.q":"استبيان الطب الصيني (23 س)","pay.radar":"رادار العناصر الخمسة + Yin/Yang","pay.summary":"ملخص الطب الصيني","pay.tr":"المترجم","pay.trFree":"5/نهار","pay.trPaid":"لامحدود",
- "pay.frame":"إطار الأعشاب v1.1 الكامل","pay.plants":"15 بطاقة نبات","pay.points":"15 بطاقة نقطة","pay.guide":"دليل الاستشارة","pay.analysis":"تحليل معمّق","pay.pdf":"تصدير PDF للطب الصيني","pay.updates":"تحديثات الإطار",
- "pay.btn":"افتح ب 5 € (Stripe)","pay.after":"من بعد الدفع، Stripe كيرجعك لصفحة نجاح. الفتح محلي.",
- "mtc.eyebrow":"مساحة الطب الصيني","mtc.title":"استكشاف تفاعلي للطب الصيني","mtc.notice":"هاد الاستبيان كيستكشف مفاهيم تقليدية وثقافية. ماشي تشخيص، علاج ولا توصية طبية.",
- "mtc.before":"قبل ما نكملو","mtc.beforeText":"إلا كان وجع فالصدر، صعوبة فالتنفس، غيبوبة، نزيف، تشويش، نبض ماشي منتظم ولا أفكار الانتحار، استشر بلا تأخير ولا عيّط للاستعجال.",
- "mtc.qTitle":"استبيان الطب الصيني (23 سؤال)","mtc.btn":"شوف النتائج ديالي","mtc.visualTitle":"تصوّر","mtc.yinYang":"توازن Yin / Yang",
- "mtc.payTitle":"تحليل معمّق وحزمة 5 €","mtc.payNotice":"التحليل المنظم (وفق الإطار v1.1) و15 بطاقة نبات و15 بطاقة نقطة ودليل الاستشارة وتصدير PDF مشمولين فحزمة 5 €.",
- "mtc.analyseBtn":"دير تحليلي المعمّق","mtc.refTitle":"معلومات تقليدية",
- "mtc.refText":"Yin وYang كيشيرو لديناميات متكاملة. Qi كيوصف مفهوم تقليدي للحيوية والدورة. خطوط الطول والحركات الخمس نماذج رمزية وماشي قياسات طبية حديثة.",
- "mtc.refText2":"هاد المفاهيم ما كتحددش حالة صحية. ما تأخرش عمرك استشارة، علاج موصوف ولا استعجال.",
- "cadre.title":"إطار تحليل ليا — الأعشاب والوخز بالإبر الدوليين v1.1","cadre.locked":"محتوى محجوز لحزمة 5 €.","cadre.unlock":"افتح الإطار (5 €)",
- "file.eyebrow":"معلومات صحية","file.title":"ملف الاستشارة","file.notice":"دير ملف بلغتين باش تنزلو وتعرضو على مختص صحي.",
- "file.bilingual":"ملف بلغتين","file.q1":"1. فين كيوجعك؟","file.intensity":"الشدة من 0 ل 10","file.duration":"من إمتى؟","file.type":"نوع الوجع","file.words":"كلامك بالضبط",
- "file.patientLang":"لغة المريض","file.doctorLang":"لغة الطبيب","file.make":"دير ونزّل ملف PDF",
- "file.commentText":"ملف PDF تنزّل. يمكن تقيّم هاد الاستشارة وتعلّق عليها.","file.rate":"⭐ تقييم","file.comment":"💬 تعليق",
- "help.eyebrow":"الوصول للعلاج","help.title":"لقا الجهة المناسبة","help.notice":"تحديد الموقع اختياري وكيحتاج الإذن ديالك. المواعيد كتجي من OpenStreetMap ويمكن تكون ناقصة.",
- "help.locate":"حدد فين أنا","help.pharm":"الصيدليات القريبة","help.doctor":"الأطباء القريبين","help.hospital":"السبيطارات / الاستعجالات","help.service":"قلب بالمدينة ولا العنوان",
- "help.pharm1":"صيدلية","help.doctor1":"طبيب / مركز صحي","help.hospital1":"سبيطار / استعجال","help.search":"قلب فالخريطة","help.emergency":"نمرات الاستعجال","help.country":"البلاد",
- "zone.head":"الراس","zone.neck":"الرقبة","zone.chest":"الصدر","zone.belly":"الكرش","zone.back":"الضهر","zone.arm":"الدراع / اليد","zone.leg":"الرجل / القدم","zone.other":"آخر",
- "footer.legal":"نموذج تعليمي. ليا ماشي جهاز طبي. المحتويات خاصها تتأكد والترجمات تتقرا قبل أي نشر.",
- "sec.douleur":"الوجع","sec.fievre":"السخانة والعدوى","sec.digestion":"الهضم","sec.respiration":"التنفس","sec.coeur":"القلب والدورة","sec.neuro":"الأعصاب","sec.grossesse":"الحمل والنساء","sec.antecedents":"التاريخ الطبي","sec.allergies":"الحساسية","sec.medicaments":"الأدوية","sec.mode":"نمط الحياة","sec.urgences":"الاستعجال والسلامة",
- "q.douleur.zone":"فين كيوجعك؟","q.douleur.duree":"من إمتى؟","q.douleur.intensite":"الشدة من 0 ل 10","q.douleur.type":"نوع الوجع","q.douleur.irradiation":"واش الوجع كينتشر؟","q.douleur.aggrave":"شنو اللي كيزيدو؟","q.douleur.soulage":"شنو اللي كينقصو؟","q.douleur.evol":"التطور",
- "q.fievre.temp":"السخانة المقاسة (°م)","q.fievre.duree":"من إمتى؟","q.fievre.frissons":"رعشة؟","q.fievre.sueurs":"تعرق؟","q.fievre.toux":"كحة؟","q.fievre.gorge":"وجع فالحلق؟","q.fievre.courbatures":"وجع فالعضلات؟","q.fievre.voyage":"سفر قريب؟",
- "q.digestion.nausee":"غثيان؟","q.digestion.vomi":"تقيؤ؟","q.digestion.diarrhee":"إسهال؟","q.digestion.constip":"إمساك؟","q.digestion.ballon":"انتفاخ؟","q.digestion.douleur":"وجع فالكرش؟","q.digestion.appetit":"الشهية؟","q.digestion.poids":"نقصان الوزن؟","q.digestion.sang":"دم فالغايط؟",
- "q.respiration.essouff":"ضيق النفس؟","q.respiration.toux":"كحة؟","q.respiration.sifflement":"صفير؟","q.respiration.douleur":"وجع فالصدر؟","q.respiration.expectoration":"بلغم؟","q.respiration.tabac":"تدخين؟","q.respiration.duree":"من إمتى؟",
- "q.coeur.douleur":"وجع فالصدر؟","q.coeur.palpitations":"خفقان؟","q.coeur.malaise":"إغماء؟","q.coeur.jambes":"تورم فالرجلين؟","q.coeur.essouff":"ضيق النفس مع المجهود؟","q.coeur.tension":"ضغط الدم؟","q.coeur.antec":"تاريخ قلبي؟",
- "q.neuro.cephalee":"صداع؟","q.neuro.vertige":"دوخة؟","q.neuro.faiblesse":"ضعف فجنب واحد؟","q.neuro.parole":"صعوبة فالهضرة؟","q.neuro.sensib":"تغيرات حسية؟","q.neuro.vision":"تغيرات فالنظر؟","q.neuro.convuls":"تشنجات؟","q.neuro.mem":"الذاكرة / التشويش؟",
- "q.grossesse.enceinte":"واش نتا حامل؟","q.grossesse.allait":"واش كترضعي؟","q.grossesse.regles":"الحيض؟","q.grossesse.douleur":"وجع فالحوض؟","q.grossesse.perte":"إفرازات مهبلية؟","q.grossesse.contraception":"منع الحمل؟","q.grossesse.anteced":"تاريخ نسائي؟",
- "q.antecedents.diabete":"السكري؟","q.antecedents.hypertension":"ضغط الدم العالي؟","q.antecedents.asthme":"الربو؟","q.antecedents.cardio":"مرض فالقلب؟","q.antecedents.cancer":"السرطان؟","q.antecedents.chirurgie":"عمليات؟","q.antecedents.famille":"أمراض فالأسرة؟","q.antecedents.autre":"مرض مزمن آخر؟",
- "q.allergies.medic":"حساسية من الدوا؟","q.allergies.alim":"حساسية من الماكلة؟","q.allergies.autre":"حساسية أخرى؟","q.allergies.reaction":"نوع التفاعل؟",
- "q.medicaments.actuel":"أدوية دابا؟","q.medicaments.dose":"الجرعات؟","q.medicaments.duree":"من إمتى؟","q.medicaments.automed":"علاج ذاتي؟","q.medicaments.plantes":"أعشاب / مكملات؟","q.medicaments.effet":"آثار جانبية؟","q.medicaments.observance":"الالتزام؟",
- "q.mode.tabac":"تدخين؟","q.mode.alcool":"الكحول؟","q.mode.activite":"النشاط البدني؟","q.mode.sommeil":"النعاس؟","q.mode.stress":"الستريس؟","q.mode.alim":"الماكلة؟",
- "q.urgences.danger":"واش نتا فخطر دابا؟","q.urgences.suicide":"أفكار الانتحار؟","q.urgences.violence":"العنف؟","q.urgences.isolement":"العزلة؟","q.urgences.logement":"سكن مستقر؟","q.urgences.aide":"مساعدة اجتماعية؟"
+ur:{
+ /* PLACEHOLDER URDU : base minimale, à faire relire par un locuteur natif. */
+ tagline:"صحت اور بہبود، آپ کی زبان میں",
+ "tab.home":"سرورق","tab.phrase":"ڈاکٹر کے لیے جملے","tab.translate":"ترجمہ","tab.mtc":"TCM","tab.file":"PDF","tab.help":"مدد و ہنگامی",
+ "home.eyebrow":"اپنی جگہ","home.title":"سلام۔ ہم کیسے مدد کریں؟",
+ "home.notice":"Medical Traveler صحت کے بارے میں بات کرنے میں مدد کرتا ہے، ڈاکٹر کے لیے مترجم کے ساتھ۔ یہ تشخیص نہیں کرتا اور نہ ڈاکٹر کا متبادل ہے۔",
+ "help.netNotice":"🌐 انٹرنیٹ ضروری ہے: خودکار ترجمہ، فارمیسی/ڈاکٹر تلاش، آواز سے لکھائی۔ انٹرنیٹ کے بغیر: سوالنامے، ہنگامی نمبر، پہلے سے لوڈ مواد۔",
+ "help.loadNotice":"⏳ صحت کے پیشہ ور individuals کی تلاش میں کچھ سیکنڈ سے 2-3 منٹ لگ سکتے ہیں۔ تیز اور درست نتیجے کے لیے لوکیشن (GPS) فعال کریں۔",
+ "footer.legal":"تعلیمی پروٹوٹائپ۔ Medical Traveler کوئی میڈیکل ڈیوائس نہیں۔"
+},
+fa:{
+ /* PLACEHOLDER PERSAN : base minimale, à faire relire par un locuteur natif. */
+ tagline:"سلامتی و بهبود، به زبان شما",
+ "tab.home":"خانه","tab.phrase":"جمله برای پزشک","tab.translate":"ترجمه","tab.mtc":"TCM","tab.file":"PDF","tab.help":"کمک و فوریت",
+ "home.eyebrow":"جای خود را پیدا کنید","home.title":"سلام. چگونه می‌توانیم کمک کنیم؟",
+ "home.notice":"Medical Traveler در صحبت درباره سلامتی به شما کمک می‌کند، با مترجمی برای پزشک. تشخیص نمی‌دهد و جایگزین پزشک نیست.",
+ "help.netNotice":"🌐 اینترنت لازم است: ترجمه خودکار، جستجوی داروخانه/پزشک، دیکته صوتی. بدون اینترنت: پرسشنامه‌ها، شماره‌های فوریتی، محتوای بارگذاری‌شده.",
+ "help.loadNotice":"⏳ جستجوی متخصصان سلامتی ممکن است از چند ثانیه تا ۲-۳ دقیقه طول بکشد. برای نتیجه سریع‌تر و دقیق‌تر، موقعیت مکانی (GPS) را فعال کنید.",
+ "footer.legal":"نمونه آموزشی. Medical Traveler دستگاه پزشکی نیست."
 },
 zh:{
  tagline:"用您的语言了解健康",
@@ -713,9 +693,9 @@ ja:{
 }
 };
 
-const LANGS = ["fr","en","es","ar","ary","zh","tr","sw","pt","de","ja"];
-const LANG_NAMES = {fr:"Français",en:"English",es:"Español",ar:"العربية",ary:"الدارجة المغربية",zh:"中文",tr:"Türkçe",sw:"Kiswahili",pt:"Português (BR)",de:"Deutsch",ja:"日本語"};
-const VOICE = {fr:"fr-FR",en:"en-US",es:"es-ES",ar:"ar-SA",ary:"ar-MA",zh:"zh-CN",tr:"tr-TR",sw:"sw-KE",pt:"pt-BR",de:"de-DE",ja:"ja-JP"};
+const LANGS = ["fr","en","es","ar","ur","fa","zh","tr","sw","pt","de","ja"];
+const LANG_NAMES = {fr:"Français",en:"English",es:"Español",ar:"العربية",ur:"اردو",fa:"فارسی",zh:"中文",tr:"Türkçe",sw:"Kiswahili",pt:"Português (BR)",de:"Deutsch",ja:"日本語"};
+const VOICE = {fr:"fr-FR",en:"en-US",es:"es-ES",ar:"ar-SA",ur:"ur-PK",fa:"fa-IR",zh:"zh-CN",tr:"tr-TR",sw:"sw-KE",pt:"pt-BR",de:"de-DE",ja:"ja-JP"};
 
 const MTC_NS = ["Je ne sais pas",""];
 const MTC_QUESTIONS = [
@@ -873,7 +853,7 @@ function t(key){
 function applyI18n(){
   safe(()=>{
     document.documentElement.lang = LANG;
-    document.documentElement.dir = (LANG === "ar" || LANG === "ary") ? "rtl" : "ltr";
+    document.documentElement.dir = (LANG === "ar" || LANG === "ur" || LANG === "fa") ? "rtl" : "ltr";
     document.title = LANG === "fr" ? "Medical Traveler — Santé et bien-être dans votre langue" : "Medical Traveler — Health & wellbeing in your language";
     document.querySelectorAll("[data-i18n]").forEach(el=>{
       const k = el.dataset.i18n;
@@ -1203,7 +1183,7 @@ async function translateText(text, src, dst){
   if (src === dst) return text;
   const local = localTranslate(text, src, dst);
   if (local) return local;
-  const apiLang = code => ({ary:"ar",zh:"zh-CN",en:"en",sw:"sw"}[code] || code);
+  const apiLang = code => ({zh:"zh-CN",en:"en",sw:"sw"}[code] || code);
   const from = apiLang(src), to = apiLang(dst);
   try {
     const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl="+encodeURIComponent(from)+"&tl="+encodeURIComponent(to)+"&dt=t&q="+encodeURIComponent(text);
@@ -1226,10 +1206,10 @@ async function translateText(text, src, dst){
 
 function localTranslate(text, src, dst){
   const P = {
-    douleur:{fr:"J'ai mal.",en:"I have pain.",es:"Tengo dolor.",ar:"أشعر بألم.",ary:"عندي وجع.",zh:"我疼。",tr:"Ağrım var.",sw:"Nina maumivu.",pt:"Estou com dor."},
-    fievre:{fr:"J'ai de la fièvre.",en:"I have a fever.",es:"Tengo fiebre.",ar:"لدي حمى.",ary:"عندي السخانة.",zh:"我发烧了。",tr:"Ateşim var.",sw:"Nina homa.",pt:"Estou com febre."},
-    respiration:{fr:"J'ai du mal à respirer.",en:"I have difficulty breathing.",es:"Tengo dificultad para respirar.",ar:"أجد صعوبة في التنفس.",ary:"كيصعب عليا نتنفس.",zh:"我呼吸困难。",tr:"Nefes almakta zorlanıyorum.",sw:"Nina shida ya kupumua.",pt:"Estou com dificuldade para respirar."},
-    urgence:{fr:"J'ai besoin d'aide médicale urgente.",en:"I need urgent medical help.",es:"Necesito ayuda médica urgente.",ar:"أحتاج إلى مساعدة طبية عاجلة.",ary:"محتاج مساعدة طبية مستعجلة.",zh:"我需要紧急医疗帮助。",tr:"Acil tıbbi yardıma ihtiyacım var.",sw:"Ninahitaji msaada wa matibabu wa dharura.",pt:"Preciso de ajuda médica urgente."}
+    douleur:{fr:"J'ai mal.",en:"I have pain.",es:"Tengo dolor.",ar:"أشعر بألم.",ur:"مجھے درد ہے۔",fa:"من درد دارم.",zh:"我疼。",tr:"Ağrım var.",sw:"Nina maumivu.",pt:"Estou com dor."},
+    fievre:{fr:"J'ai de la fièvre.",en:"I have a fever.",es:"Tengo fiebre.",ar:"لدي حمى.",ur:"مجھے بخار ہے۔",fa:"من تب دارم.",zh:"我发烧了。",tr:"Ateşim var.",sw:"Nina homa.",pt:"Estou com febre."},
+    respiration:{fr:"J'ai du mal à respirer.",en:"I have difficulty breathing.",es:"Tengo dificultad para respirar.",ar:"أجد صعوبة في التنفس.",ur:"مجھے سانس لینے میں دشواری ہے۔",fa:"در تنفس مشکل دارم.",zh:"我呼吸困难。",tr:"Nefes almakta zorlanıyorum.",sw:"Nina shida ya kupumua.",pt:"Estou com dificuldade para respirar."},
+    urgence:{fr:"J'ai besoin d'aide médicale urgente.",en:"I need urgent medical help.",es:"Necesito ayuda médica urgente.",ar:"أحتاج إلى مساعدة طبية عاجلة.",ur:"مجھے فوری طبی مدد کی ضرورت ہے۔",fa:"به کمک پزشکی فوری نیاز دارم."zh:"我需要紧急医疗帮助。",tr:"Acil tıbbi yardıma ihtiyacım var.",sw:"Ninahitaji msaada wa matibabu wa dharura.",pt:"Preciso de ajuda médica urgente."}
   };
   for (const k in P){
     if (text.trim() === P[k][src]) return P[k][dst] || text;
@@ -1494,7 +1474,7 @@ function initDictation(){
     if (dictating){ recog.stop(); return; }
     recog = new SR();
     const lang = ($("phrasePatientLang")?.value || LANG);
-    const map = {ary:"ar-MA", pt:"pt-BR", de:"de-DE", ja:"ja-JP"};
+    const map = {pt:"pt-BR", de:"de-DE", ja:"ja-JP"};
     recog.lang = map[lang] || ({fr:"fr-FR",en:"en-US",es:"es-ES",ar:"ar-SA",zh:"zh-CN",tr:"tr-TR",sw:"sw-KE"}[lang] || "en-US");
     recog.interimResults = true;
     recog.continuous = true;
@@ -1558,11 +1538,11 @@ function init(){
 }
 
 /* ===== Écran de langue, Montrer au médecin, partage, inversion ===== */
-const GATE_LANGS = [["fr","Français"],["en","English"],["es","Español"],["ar","العربية"],["ary","الدارجة المغربية"],["zh","中文"],["tr","Türkçe"],["sw","Kiswahili"],["pt","Português (BR)"],["de","Deutsch"],["ja","日本語"]];
+const GATE_LANGS = [["fr","Français"],["en","English"],["es","Español"],["ar","العربية"],["ur","اردو (پاکستان)"],["fa","فارسی"],["zh","中文"],["tr","Türkçe"],["sw","Kiswahili"],["pt","Português (BR)"],["de","Deutsch"],["ja","日本語"]];
 const SHOWL = {fr:["👨‍⚕️ Montrer au médecin","📤 Partager le texte","⇅ Inverser patient / médecin"],en:["👨‍⚕️ Show to doctor","📤 Share text","⇅ Swap patient / doctor"],es:["👨‍⚕️ Mostrar al médico","📤 Compartir texto","⇅ Invertir paciente / médico"],ar:["👨‍⚕️ عرض على الطبيب","📤 مشاركة النص","⇅ تبديل المريض / الطبيب"]};
 const ALERT_TXT = {fr:"⚠️ Une réponse peut indiquer une urgence. Appelez les secours.",en:"⚠️ One answer may mean an emergency. Call emergency services.",es:"⚠️ Una respuesta puede indicar una urgencia. Llame a emergencias.",ar:"⚠️ قد تدل إحدى الإجابات على حالة طارئة. اتصل بالطوارئ."};
 const COPIED_TXT = {fr:"Texte copié.",en:"Text copied.",es:"Texto copiado.",ar:"تم نسخ النص."};
-const dirOf = l => (l === "ar" || l === "ary") ? "rtl" : "ltr";
+const dirOf = l => (l === "ar" || l === "ur" || l === "fa") ? "rtl" : "ltr";
 const pick = (obj, l) => obj[l] || obj.en;
 const MEDICAL_TRAVELER_UI_CACHE = (()=>{ try { return JSON.parse(localStorage.getItem("medical-traveler-ui-cache-v2") || "{}"); } catch(e) { return {}; } })();
 async function uiTr(text, lang = LANG, source = "fr"){
