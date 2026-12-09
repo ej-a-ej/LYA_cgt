@@ -105,6 +105,8 @@ button.danger{background:#fff1f0;color:var(--red);border:1px solid #f0c9c6;borde
     <option value="tr">Türkçe</option>
     <option value="sw">Kiswahili</option>
     <option value="wo">Wolof</option>
+    <option value="de">Deutsch</option>
+    <option value="ja">日本語</option>
   </select>
   <button id="themeToggle" class="icon-btn" aria-label="Thème">🌙</button>
 </header>
@@ -192,7 +194,7 @@ button.danger{background:#fff1f0;color:var(--red);border:1px solid #f0c9c6;borde
   </div>
   <div class="card">
     <h2 data-i18n="mtc.payTitle">Analyse approfondie & pack 5 €</h2>
-    <p class="notice" data-i18n="mtc.payNotice">L'analyse approfondie structurée (selon le cadre v1.1), les 15 fiches de plantes, les 15 fiches de points, le guide consultation et l'export PDF sont inclus dans le pack 5 €.</p>
+    <p class="notice" data-i18n="mtc.payNotice">L'analyse approfondie structurée (cadre v1.3) est offerte gratuitement. Les 15 fiches de plantes, les 15 fiches de points, le guide consultation et l'export PDF restent inclus dans le pack 5 €.</p>
     <button id="btnAnalyse" class="primary full" data-i18n="mtc.analyseBtn">Générer mon analyse approfondie</button>
     <div id="analyseResult"></div>
   </div>
@@ -220,6 +222,8 @@ button.danger{background:#fff1f0;color:var(--red);border:1px solid #f0c9c6;borde
     <p class="eyebrow" data-i18n="help.eyebrow">Accès aux soins</p>
     <h1 data-i18n="help.title">Trouver le bon interlocuteur</h1>
     <p class="notice" data-i18n="help.notice">La géolocalisation est optionnelle et nécessite votre autorisation. Les horaires proviennent d'OpenStreetMap et peuvent être incomplets.</p>
+    <p class="notice" data-i18n="help.netNotice">🌐 Nécessitent une connexion Internet : traduction à la volée, traduction des questions et réponses, recherche de pharmacies/médecins/hôpitaux, dictée en ligne. ✅ Fonctionnent hors ligne : questionnaires, numéros d'urgence, phrases déjà traduites et mises en cache.</p>
+    <p class="notice" data-i18n="help.loadNotice">⏳ La recherche de professionnels de santé peut prendre de quelques secondes à 2-3 minutes dans les zones mal couvertes. Autorisez la géolocalisation (GPS) pour un résultat plus rapide et plus précis.</p>
   </div>
   <div class="card">
     <button id="btnLocate" class="primary full" data-i18n="help.locate">Me localiser</button>
@@ -288,7 +292,7 @@ fr:{
  "mtc.eyebrow":"Espace MTC","mtc.title":"Exploration interactive de la MTC","mtc.notice":"Ce questionnaire explore des repères traditionnels et culturels. Il ne constitue pas un diagnostic, un traitement ou une recommandation médicale.",
  "mtc.before":"Avant de continuer","mtc.beforeText":"En cas de douleur thoracique, difficulté à respirer, perte de connaissance, saignement, confusion, pouls irrégulier ou idées suicidaires, consultez sans attendre ou appelez les urgences.",
  "mtc.qTitle":"Questionnaire MTC (23 questions)","mtc.btn":"Voir mes repères exploratoires","mtc.visualTitle":"Visualisation","mtc.yinYang":"Équilibre Yin / Yang",
- "mtc.payTitle":"Analyse approfondie & pack 5 €","mtc.payNotice":"L'analyse approfondie structurée (selon le cadre v1.1), les 15 fiches de plantes, les 15 fiches de points, le guide consultation et l'export PDF sont inclus dans le pack 5 €.",
+ "mtc.payTitle":"Analyse approfondie & pack 5 €","mtc.payNotice":"L'analyse approfondie structurée (cadre v1.3) est offerte gratuitement. Les 15 fiches de plantes, les 15 fiches de points, le guide consultation et l'export PDF restent inclus dans le pack 5 €.",
  "mtc.analyseBtn":"Générer mon analyse approfondie","mtc.refTitle":"Repères traditionnels",
  "mtc.refText":"Yin et Yang évoquent des dynamiques complémentaires. Le Qi décrit une notion traditionnelle de vitalité et de circulation. Les méridiens et les Cinq Mouvements sont des modèles symboliques, non des mesures médicales modernes.",
  "mtc.refText2":"Ces concepts ne permettent pas de déterminer un état de santé. Ne retardez jamais une consultation, un traitement prescrit ou un recours aux urgences.",
@@ -341,7 +345,7 @@ en:{
  "mtc.eyebrow":"TCM space","mtc.title":"Interactive TCM exploration","mtc.notice":"This questionnaire explores traditional and cultural landmarks. It is not a diagnosis, treatment or medical recommendation.",
  "mtc.before":"Before continuing","mtc.beforeText":"In case of chest pain, difficulty breathing, loss of consciousness, bleeding, confusion, irregular pulse or suicidal thoughts, seek care without delay or call emergency services.",
  "mtc.qTitle":"TCM questionnaire (23 questions)","mtc.btn":"See my exploratory results","mtc.visualTitle":"Visualisation","mtc.yinYang":"Yin / Yang balance",
- "mtc.payTitle":"In-depth analysis & €5 pack","mtc.payNotice":"The structured in-depth analysis (per frame v1.1), 15 plant sheets, 15 point sheets, the consultation guide and PDF export are included in the €5 pack.",
+ "mtc.payTitle":"In-depth analysis & €5 pack","mtc.payNotice":"The structured in-depth analysis (frame v1.3) is now free. 15 plant sheets, 15 point sheets, the consultation guide and PDF export remain included in the €5 pack.",
  "mtc.analyseBtn":"Generate my in-depth analysis","mtc.refTitle":"Traditional landmarks",
  "mtc.refText":"Yin and Yang evoke complementary dynamics. Qi describes a traditional notion of vitality and circulation. Meridians and the Five Movements are symbolic models, not modern medical measurements.",
  "mtc.refText2":"These concepts cannot determine a health status. Never delay a consultation, a prescribed treatment or emergency care.",
@@ -733,12 +737,28 @@ wo:{
  "q.medicaments.actuel":"Garab yi nga naan?","q.medicaments.dose":"Dose?","q.medicaments.duree":"Ba léegi?","q.medicaments.automed":"Automédication?","q.medicaments.plantes":"Garab / complément?","q.medicaments.effet":"Effet secondaire?","q.medicaments.observance":"Observance?",
  "q.mode.tabac":"Tabac?","q.mode.alcool":"Alcool?","q.mode.activite":"Liggéey ci yaram?","q.mode.sommeil":"Nëbb?","q.mode.stress":"Stress?","q.mode.alim":"Lekk?",
  "q.urgences.danger":"Ndax dangay ci gaawaay?","q.urgences.suicide":"Xalaat ci bopp?","q.urgences.violence":"Vurugu?","q.urgences.isolement":"Jeng?","q.urgences.logement":"Kër?","q.urgences.aide":"Ndimbal sosial?"
+},
+de:{
+ tagline:"Gesundheit und Wohlbefinden, in Ihrer Sprache",
+ "tab.home":"Start","tab.phrase":"Arzt-Satz","tab.mtc":"TCM","tab.file":"PDF-Dossier","tab.help":"Hilfe & Notfall",
+ "home.title":"Hallo. Wie können wir helfen?",
+ "phrase.title":"Satz für den Arzt","phrase.create":"Meinen Satz erstellen","phrase.patientLang":"Meine Sprache","phrase.doctorLang":"Sprache des Arztes",
+ "help.locate":"Mich lokalisieren","help.emergency":"Notrufnummern","help.country":"Land",
+ "footer.legal":"Bildungsprototyp. Medical Traveler ist kein Medizinprodukt."
+},
+ja:{
+ tagline:"あなたの言語で、健康とウェルビーイング",
+ "tab.home":"ホーム","tab.phrase":"医師へのフレーズ","tab.mtc":"中医学","tab.file":"PDFファイル","tab.help":"ヘルプ・救急",
+ "home.title":"こんにちは。どのようにお手伝いしましょうか？",
+ "phrase.title":"医師へのフレーズ","phrase.create":"フレーズを作成","phrase.patientLang":"私の言語","phrase.doctorLang":"医師の言語",
+ "help.locate":"現在地を取得","help.emergency":"救急電話番号","help.country":"国",
+ "footer.legal":"教育用プロトタイプ。Medical Traveler は医療機器ではありません。"
 }
 };
 
-const LANGS = ["fr","en","es","ar","ary","zh","tr","sw","wo"];
-const LANG_NAMES = {fr:"Français",en:"English",es:"Español",ar:"العربية",ary:"الدارجة المغربية",zh:"中文",tr:"Türkçe",sw:"Kiswahili",wo:"Wolof"};
-const VOICE = {fr:"fr-FR",en:"en-US",es:"es-ES",ar:"ar-SA",ary:"ar-MA",zh:"zh-CN",tr:"tr-TR",sw:"sw-KE",wo:"wo-SN"};
+const LANGS = ["fr","en","es","ar","ary","zh","tr","sw","wo","de","ja"];
+const LANG_NAMES = {fr:"Français",en:"English",es:"Español",ar:"العربية",ary:"الدارجة المغربية",zh:"中文",tr:"Türkçe",sw:"Kiswahili",wo:"Wolof",de:"Deutsch",ja:"日本語"};
+const VOICE = {fr:"fr-FR",en:"en-US",es:"es-ES",ar:"ar-SA",ary:"ar-MA",zh:"zh-CN",tr:"tr-TR",sw:"sw-KE",wo:"wo-SN",de:"de-DE",ja:"ja-JP"};
 
 const MTC_NS = ["Je ne sais pas",""];
 const MTC_QUESTIONS = [
@@ -791,7 +811,7 @@ const MTC_ELEMENTS = ["Bois","Feu","Terre","Métal","Eau"];
 "use strict";
 /* Cadre herbo v1.1 — version résumée pour l'appli (texte intégral dans la version payante) */
 const HERBO_FRAME = {
- version:"1.1",
+ version:"1.3",
  date:"décembre 2026",
  sections:[
   {h:"Confidentialité",p:"Ne demande pas d'informations personnelles inutiles. N'encourage pas l'utilisateur à partager son nom, son adresse, son numéro de téléphone ou des documents médicaux. Rappelle que les informations déclarées restent sous la responsabilité de l'utilisateur et que les données de santé sont sensibles."},
@@ -1016,7 +1036,14 @@ async function updateEmergency(){
   if (n.p) s += " · " + fire + " : " + n.p;
   if (n.pol) s += " · " + police + " : " + n.pol;
   if (c.value === "INT") s += " · " + await uiTr("Vérifiez le numéro local avant de voyager.", LANG);
-  if ($("emergencyNumbers")) $("emergencyNumbers").textContent = s;
+  if ($("emergencyNumbers")){
+    const tel = (String(n.u).match(/\d{2,4}/)||[""])[0];
+    $("emergencyNumbers").innerHTML =
+      `<div style="font-size:22px;font-weight:800;color:var(--red);line-height:1.5;margin:6px 0">🚨 ${esc(emergency)} : ${esc(n.u)}</div>` +
+      (tel ? `<a class="primary full" href="tel:${tel}" style="margin:8px 0">📞 ${esc(await uiTr("Appeler les urgences", LANG))} (${tel})</a>` : "") +
+      (n.p ? `<div style="font-size:16px;font-weight:700;line-height:1.6">🚒 ${esc(fire)} : ${esc(n.p)}</div>` : "") +
+      (n.pol ? `<div style="font-size:16px;font-weight:700;line-height:1.6">👮 ${esc(police)} : ${esc(n.pol)}</div>` : "");
+  }
 }
 
 /* ===== Géolocalisation fiable ===== */
@@ -1025,7 +1052,7 @@ function locateUser(){
   const st = $("geoStatus"), er = $("geoError");
   if (er) er.textContent = "";
   if (!("geolocation" in navigator)){ if (st) st.textContent = "⚠️ " + t("help.noGeo"); return; }
-  if (st) st.textContent = "…";
+  if (st) st.textContent = "⏳ " + (t("help.gpsWait") || "Recherche du signal GPS… activez la localisation sur votre appareil si besoin.");
   navigator.geolocation.getCurrentPosition(
     p => { lastPos = {lat:p.coords.latitude, lon:p.coords.longitude};
            if (st) st.textContent = "✅ " + lastPos.lat.toFixed(4) + ", " + lastPos.lon.toFixed(4); },
@@ -1075,11 +1102,14 @@ async function places(type){
     let pos = lastPos;
     if (!pos){
       const q = $("place").value.trim();
-      if (!q){ $("place").focus(); return; }
+      if (!q){
+        if (er) er.textContent = "📍 " + (t("help.needGeo") || "Autorisez la géolocalisation (bouton « Me localiser ») ou saisissez une ville.");
+        $("place").focus(); return;
+      }
       pos = await geocode(q);
       if (!pos){ if (er) er.textContent = "⚠️ " + (t("help.notFound") || "Adresse introuvable."); return; }
     }
-    if (st) st.textContent = "…";
+    if (st) st.textContent = "⏳ " + (t("help.loading") || "Recherche en cours… cela peut prendre de quelques secondes à 2-3 minutes selon la zone et la connexion.");
     const list = await findPOI(type, pos.lat, pos.lon);
     renderPOI(list, pos.lat, pos.lon);
     if (st) st.textContent = "";
@@ -1416,24 +1446,42 @@ async function showMTC(){
 }
 
 async function generateAnalyse(){
+  /* Cadre v1.3 intégré en gratuit : logique déterministe locale, aucune donnée envoyée. */
   const tr = x => uiTr(x, LANG);
-  if (!isUnlocked()){
-    $("analyseResult").innerHTML = `<div class="result-box"><p class="notice error">${esc(await tr("Réservé au pack 5 €."))}</p><a class="primary full" href="https://buy.stripe.com/REMPLACER_PAR_VOTRE_LIEN" target="_blank">${esc(await tr("Débloquer (5 €)"))}</a></div>`;
+  const m = window._lastMTC || computeMTC();
+  const answers = collectPhraseAnswers();
+  const urgent = isUrgent(answers) || m.fl.has("avc") || m.fl.has("thor") || m.fl.has("suic");
+  let h = `<div class="result-box">`;
+  h += `<h2>${esc(await tr("Analyse approfondie structurée — Cadre v1.3"))}</h2>`;
+  h += `<p class="notice"><em>${esc(await tr("Voici une lecture exploratoire qui croise vos symptômes, vos réponses MTC, des plantes traditionnellement documentées et des points d'acupuncture. Ce n'est pas un diagnostic, ce n'est pas une prescription, et cela ne remplace pas un professionnel de santé."))}</em></p>`;
+  /* Passe 1 — Sécurité */
+  h += `<h3>${esc(await tr("1. Sécurité immédiate"))}</h3><p class="notice">${esc(await tr(urgent ? "⚠️ Un signe nécessitant une consultation rapide ou une urgence a été détecté." : "Aucun signal d'urgence évident détecté."))}</p>`;
+  if (urgent){
+    h += `<div class="alert">${esc(await tr("Ces signes peuvent nécessiter une aide médicale urgente. Appelez immédiatement les urgences ou les secours. N'attendez pas une réponse de Medical Traveler."))}</div></div>`;
+    $("analyseResult").innerHTML = h;
     return;
   }
-  const m = window._lastMTC || computeMTC();
-  let h = `<div class="result-box">`;
-  h += `<h2>${esc(await tr("Analyse approfondie structurée"))}</h2>`;
-  h += `<p class="notice"><em>${esc(await tr("Lecture exploratoire. Pas un diagnostic, pas une prescription."))}</em></p>`;
-  h += `<h3>${esc(await tr("1. Sécurité immédiate"))}</h3><p class="notice">${esc(await tr(m.fl.size ? "Des signaux ont été détectés. Consultez un professionnel." : "Aucun signal d'urgence évident détecté."))}</p>`;
-  h += `<h3>${esc(await tr("2. Repères MTC"))}</h3>`;
-  for (const [k] of m.top.slice(0,3)){
+  /* Passe 2 — Description */
+  h += `<h3>${esc(await tr("2. Ce que vous avez décrit"))}</h3>`;
+  const desc = Object.entries(answers).slice(0,8).map(([k,v])=>`${t("q."+k.replace("_","."))} : ${optLabel(v)}`);
+  h += desc.length ? `<ul>${desc.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>` : `<p class="notice">${esc(await tr("Aucune réponse renseignée."))}</p>`;
+  /* Passe 3 — Repères MTC descriptifs */
+  h += `<h3>${esc(await tr("3. Repères exploratoires MTC"))}</h3>`;
+  const top = m.top.slice(0,4);
+  if (!top.length) h += `<p class="notice">${esc(await tr("Données insuffisantes pour dégager une tendance."))}</p>`;
+  for (const [k,n] of top){
     const p = MTC_PROFILES[k];
-    if (p) h += `<p class="notice"><strong>${esc(await tr(p[0]))}</strong> — ${esc(await tr(p[1]))} <em>(${esc(await tr("niveau : traditionnel"))})</em></p>`;
+    if (!p) continue;
+    h += `<p class="notice"><strong>${esc(await tr(p[0]))}</strong> — ${esc(await tr(p[1]))} <em>(${esc(await tr("niveau : traditionnel"))}, ${n} ${esc(await tr("réponses"))})</em></p>`;
   }
-  h += `<h3>${esc(await tr("3. Questions à préparer"))}</h3><ul>`;
-  for (const g of HERBO_GUIDE) h += `<li>${esc(await tr(g))}</li>`;
-  h += `</ul><h3>${esc(await tr("4. Rappel final"))}</h3><p class="notice">${esc(await tr("Analyse éducative et exploratoire. Pas un diagnostic, pas une prescription."))}</p></div>`;
+  if (m.fl.size) h += `<p class="notice">⚠️ ${esc(await tr("Points à évoquer avec un professionnel :"))} ${esc([...m.fl].join(", "))}</p>`;
+  /* Passe 4 — Questions à préparer */
+  h += `<h3>${esc(await tr("4. Questions à préparer pour un professionnel"))}</h3><ul>`;
+  for (const g of HERBO_GUIDE.slice(0,8)) h += `<li>${esc(await tr(g))}</li>`;
+  h += `</ul>`;
+  /* Passe 5 — Limites et rappel final */
+  h += `<h3>${esc(await tr("5. Limites et incertitudes"))}</h3><p class="notice">${esc(await tr("Langue, pouls et observations auto-déclarés : Information incertaine. Les repères MTC sont descriptifs, ils ne permettent pas de déterminer un état de santé ni une cause médicale."))}</p>`;
+  h += `<h3>${esc(await tr("6. Rappel final"))}</h3><p class="notice">${esc(await tr("Cette analyse est éducative et exploratoire. Elle ne constitue pas un diagnostic, une prescription ou un avis médical professionnel. Consultez un professionnel de santé qualifié, surtout si les symptômes persistent, s'aggravent ou vous inquiètent."))}</p></div>`;
   $("analyseResult").innerHTML = h;
 }
 
@@ -1552,7 +1600,7 @@ function init(){
 }
 
 /* ===== Écran de langue, Montrer au médecin, partage, inversion ===== */
-const GATE_LANGS = [["fr","Français"],["en","English"],["es","Español"],["ar","العربية"],["ary","الدارجة المغربية"],["zh","中文"],["tr","Türkçe"],["sw","Kiswahili"],["wo","Wolof"]];
+const GATE_LANGS = [["fr","Français"],["en","English"],["es","Español"],["ar","العربية"],["ary","الدارجة المغربية"],["zh","中文"],["tr","Türkçe"],["sw","Kiswahili"],["wo","Wolof"],["de","Deutsch"],["ja","日本語"]];
 const SHOWL = {fr:["👨‍⚕️ Montrer au médecin","📤 Partager le texte","⇅ Inverser patient / médecin"],en:["👨‍⚕️ Show to doctor","📤 Share text","⇅ Swap patient / doctor"],es:["👨‍⚕️ Mostrar al médico","📤 Compartir texto","⇅ Invertir paciente / médico"],ar:["👨‍⚕️ عرض على الطبيب","📤 مشاركة النص","⇅ تبديل المريض / الطبيب"]};
 const ALERT_TXT = {fr:"⚠️ Une réponse peut indiquer une urgence. Appelez les secours.",en:"⚠️ One answer may mean an emergency. Call emergency services.",es:"⚠️ Una respuesta puede indicar una urgencia. Llame a emergencias.",ar:"⚠️ قد تدل إحدى الإجابات على حالة طارئة. اتصل بالطوارئ."};
 const COPIED_TXT = {fr:"Texte copié.",en:"Text copied.",es:"Texto copiado.",ar:"تم نسخ النص."};
