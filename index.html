@@ -104,7 +104,7 @@ button.danger{background:#fff1f0;color:var(--red);border:1px solid #f0c9c6;borde
     <option value="zh">中文</option>
     <option value="tr">Türkçe</option>
     <option value="sw">Kiswahili</option>
-    <option value="wo">Wolof</option>
+    <option value="pt">Português (BR)</option>
     <option value="de">Deutsch</option>
     <option value="ja">日本語</option>
   </select>
@@ -194,7 +194,7 @@ button.danger{background:#fff1f0;color:var(--red);border:1px solid #f0c9c6;borde
   </div>
   <div class="card">
     <h2 data-i18n="mtc.payTitle">Analyse approfondie & pack 5 €</h2>
-    <p class="notice" data-i18n="mtc.payNotice">L'analyse approfondie structurée (cadre v1.3) est offerte gratuitement. Les 15 fiches de plantes, les 15 fiches de points, le guide consultation et l'export PDF restent inclus dans le pack 5 €.</p>
+    <p class="notice" data-i18n="mtc.payNotice">L'analyse approfondie structurée (cadre v1.3), les 15 fiches de plantes, les 15 fiches de points, le guide consultation et l'export PDF sont inclus dans le pack 5 €. Le questionnaire MTC et les repères exploratoires restent gratuits.</p>
     <button id="btnAnalyse" class="primary full" data-i18n="mtc.analyseBtn">Générer mon analyse approfondie</button>
     <div id="analyseResult"></div>
   </div>
@@ -292,7 +292,7 @@ fr:{
  "mtc.eyebrow":"Espace MTC","mtc.title":"Exploration interactive de la MTC","mtc.notice":"Ce questionnaire explore des repères traditionnels et culturels. Il ne constitue pas un diagnostic, un traitement ou une recommandation médicale.",
  "mtc.before":"Avant de continuer","mtc.beforeText":"En cas de douleur thoracique, difficulté à respirer, perte de connaissance, saignement, confusion, pouls irrégulier ou idées suicidaires, consultez sans attendre ou appelez les urgences.",
  "mtc.qTitle":"Questionnaire MTC (23 questions)","mtc.btn":"Voir mes repères exploratoires","mtc.visualTitle":"Visualisation","mtc.yinYang":"Équilibre Yin / Yang",
- "mtc.payTitle":"Analyse approfondie & pack 5 €","mtc.payNotice":"L'analyse approfondie structurée (cadre v1.3) est offerte gratuitement. Les 15 fiches de plantes, les 15 fiches de points, le guide consultation et l'export PDF restent inclus dans le pack 5 €.",
+ "mtc.payTitle":"Analyse approfondie & pack 5 €","mtc.payNotice":"L'analyse approfondie structurée (cadre v1.3), les 15 fiches de plantes, les 15 fiches de points, le guide consultation et l'export PDF sont inclus dans le pack 5 €. Le questionnaire MTC et les repères exploratoires restent gratuits.",
  "mtc.analyseBtn":"Générer mon analyse approfondie","mtc.refTitle":"Repères traditionnels",
  "mtc.refText":"Yin et Yang évoquent des dynamiques complémentaires. Le Qi décrit une notion traditionnelle de vitalité et de circulation. Les méridiens et les Cinq Mouvements sont des modèles symboliques, non des mesures médicales modernes.",
  "mtc.refText2":"Ces concepts ne permettent pas de déterminer un état de santé. Ne retardez jamais une consultation, un traitement prescrit ou un recours aux urgences.",
@@ -345,7 +345,7 @@ en:{
  "mtc.eyebrow":"TCM space","mtc.title":"Interactive TCM exploration","mtc.notice":"This questionnaire explores traditional and cultural landmarks. It is not a diagnosis, treatment or medical recommendation.",
  "mtc.before":"Before continuing","mtc.beforeText":"In case of chest pain, difficulty breathing, loss of consciousness, bleeding, confusion, irregular pulse or suicidal thoughts, seek care without delay or call emergency services.",
  "mtc.qTitle":"TCM questionnaire (23 questions)","mtc.btn":"See my exploratory results","mtc.visualTitle":"Visualisation","mtc.yinYang":"Yin / Yang balance",
- "mtc.payTitle":"In-depth analysis & €5 pack","mtc.payNotice":"The structured in-depth analysis (frame v1.3) is now free. 15 plant sheets, 15 point sheets, the consultation guide and PDF export remain included in the €5 pack.",
+ "mtc.payTitle":"In-depth analysis & €5 pack","mtc.payNotice":"The structured in-depth analysis (frame v1.3), 15 plant sheets, 15 point sheets, the consultation guide and PDF export are included in the €5 pack. The MTC questionnaire and exploratory markers remain free.",
  "mtc.analyseBtn":"Generate my in-depth analysis","mtc.refTitle":"Traditional landmarks",
  "mtc.refText":"Yin and Yang evoke complementary dynamics. Qi describes a traditional notion of vitality and circulation. Meridians and the Five Movements are symbolic models, not modern medical measurements.",
  "mtc.refText2":"These concepts cannot determine a health status. Never delay a consultation, a prescribed treatment or emergency care.",
@@ -685,58 +685,15 @@ sw:{
  "q.mode.tabac":"Sigara?","q.mode.alcool":"Pombe?","q.mode.activite":"Shughuli za kimwili?","q.mode.sommeil":"Usingizi?","q.mode.stress":"Msongo?","q.mode.alim":"Lishe?",
  "q.urgences.danger":"Je, uko hatarini mara moja?","q.urgences.suicide":"Mawazo ya kujiua?","q.urgences.violence":"Vurugu?","q.urgences.isolement":"Kutengwa?","q.urgences.logement":"Makazi thabiti?","q.urgences.aide":"Msaada wa kijamii?"
 },
-wo:{
- /* PLACEHOLDER WOLOF : base minimale, à faire relire par un locuteur natif. */
- tagline:"Wér-gi-yaram, ci sa làkk",
- "tab.home":"Kër gi","tab.phrase":"Wax dotoom","tab.translate":"Tekki","tab.mtc":"Pël Masi","tab.file":"PDF","tab.help":"Ndimbal ak gaawaay",
- "home.eyebrow":"Bàyyi sa barab","home.title":"Salaam. Naka la ñu mën a ndimbal?",
- "home.notice":"Medical Traveler dafay ndimbal te wax ci sa jàmm, te defal jumtukaay ngir dotoom. Du def diagnostic te du sol jumtukaay wér-gi-yaram.",
- "home.urgentTitle":"Ndax dangay soxla ndimbal gaawaay?","home.urgentText":"Su am mettit xol, jafe-jafe ci ndox, ñàkk xel, tànk, deret yu bari, jaxase xel walla xalaat ci bopp, woo gaawaay léegi.",
- "home.urgentBtn":"Xool ndigal yu gaawaay","home.footer":"Medical Traveler dafay xamal te jox ndigal. Du def diagnostic, du jox garab te du sol gaawaay.",
- "tile.phrase":"Wax dotoom","tile.phraseSub":"Waxal sama jàmm","tile.translate":"Tekki","tile.translateSub":"Bind, wax, déglu",
- "tile.mtc":"Seet Pël Masi","tile.mtcSub":"Xam-xam bu jaar","tile.file":"PDF","tile.fileSub":"Waajal jumtukaay",
- "tile.help":"Ndimbal ak gaawaay","tile.helpSub":"Farmasi, dotoom, lopitaal","tile.unlock":"Ubbi paket 5 €","tile.unlockSub":"Mbooloo garab + kart + xam-xam",
- "phrase.eyebrow":"Wax ak ñu","phrase.title":"Wax ngir dotoom","phrase.notice":"Tontu laaj yu am solo, te jot benn wax bu leer ci ñaari làkk, benn ci suuf bi.","phrase.languageHint":"Tànnal làkk bu feebar bi ak làkk bu dotoom bi.","phrase.mergedNotice":"Laaj yi aju ci metti, màndarga, wér-gi-yaram bu jaar, allergie ak garab yi, dañu leen boole fii. Mën nga won dotoom sa tënk bu ñaari làkk.","phrase.freePlaceholder":"Misaal: Ba fan la nga am tux bii?",
- "phrase.patientLang":"Sama làkk","phrase.doctorLang":"Làkk dotoom","phrase.free":"Laaj bopp (soo bëggee, benn ci benn liñ)",
- "phrase.create":"Def sama wax","phrase.speakPatient":"🔊 Déglu ci sama làkk","phrase.speakDoctor":"🔊 Déglu tekki bi",
- "phrase.source":"Wax biñu jóge","phrase.translation":"Tekki bi",
- "tr.eyebrow":"Tekki ak baat","tr.title":"Tekki","tr.notice":"Tekki benn wax, déglu ko walla wax ko. 5 jéego bu njëkk ci bés. Ubbi bu ëpp ci 5 €.",
- "tr.src":"Sama làkk","tr.dst":"Làkk bi nga bëgg","tr.text":"Bind bi ñu war a tekki","tr.translate":"Tekki","tr.speakSrc":"🔊 Déglu sama wax","tr.speakDst":"🔊 Déglu tekki bi",
- "tr.placeholder":"Tekki bi dina feeñ fii.","tr.copy":"Kopye tekki bi","tr.warning":"Tekki bi man na am njumte. Su am gaawaay, woo gaawaay léegi.",
- "pay.title":"Paket 5 € — ubbi benn yoon","pay.feature":"Jumtukaay","pay.free":"Njëkk","pay.paid":"5 €",
- "pay.q":"Laaj Pël Masi (23)","pay.radar":"Radar 5 + Yin/Yang","pay.summary":"Kurel Pël Masi","pay.tr":"Tekki","pay.trFree":"5/bés","pay.trPaid":"bu ëpp",
- "pay.frame":"Mbooloo garab v1.1","pay.plants":"15 kart garab","pay.points":"15 kart point","pay.guide":"Ndigal jumtukaay","pay.analysis":"Xam-xam bu xóot","pay.pdf":"Généré PDF Pël Masi","pay.updates":"Yeesal mbooloo",
- "pay.btn":"Ubbi ci 5 € (Stripe)","pay.after":"Su ñu fey, Stripe dina la yebbi ci xët bu baax. Ubbi bi ci sa jumtukaay la.",
- "mtc.eyebrow":"Barab Pël Masi","mtc.title":"Seet Pël Masi","mtc.notice":"Laaj bi dafay seet xam-xam bu jaar ak aada. Du diagnostic, du garab, du ndigal wér-gi-yaram.",
- "mtc.before":"Balaa ñu wàññi","mtc.beforeText":"Su am mettit xol, jafe-jafe ci ndox, ñàkk xel, deret, jaxase xel, wàll bu dul baax walla xalaat ci bopp, seet dotoom ci saasi walla woo gaawaay.",
- "mtc.qTitle":"Laaj Pël Masi (23 laaj)","mtc.btn":"Xool sama xam-xam","mtc.visualTitle":"Wone","mtc.yinYang":"Yin / Yang",
- "mtc.payTitle":"Xam-xam bu xóot ak paket 5 €","mtc.payNotice":"Xam-xam bi (ci mbooloo v1.1), 15 kart garab, 15 kart point, ndigal jumtukaay ak PDF, ñoo bokk ci paket 5 €.",
- "mtc.analyseBtn":"Def sama xam-xam bu xóot","mtc.refTitle":"Xam-xam bu jaar",
- "mtc.refText":"Yin ak Yang dafay wone jëmm yu bokk. Qi dafay wone jëmm bu jaar ci wér-gi-yaram. Meridian ak Juróom njëkk dañuy wone, du mesuraa wér-gi-yaram bu tey.",
- "mtc.refText2":"Xam-xam yooyu manuñu wone wér-gi-yaram. Bul saasi jumtukaay, garab walla gaawaay.",
- "cadre.title":"Mbooloo xam-xam Medical Traveler — Garab ak acupuncture v1.1","cadre.locked":"Mbooloo bi ci paket 5 € la.","cadre.unlock":"Ubbi mbooloo bi (5 €)",
- "file.eyebrow":"Xam-xam wér-gi-yaram","file.title":"PDF jumtukaay","file.notice":"Def benn PDF ci ñaari làkk ngir wone ko dotoom.",
- "file.bilingual":"PDF ci ñaari làkk","file.q1":"1. Fan la metti?","file.intensity":"Metti 0 ba 10","file.duration":"Ba léegi?","file.type":"Xeet metti","file.words":"Sa baat ci bopp",
- "file.patientLang":"Làkk bu feebar","file.doctorLang":"Làkk dotoom","file.make":"Def te téléchargé PDF bi",
- "file.commentText":"Sa PDF téléchargé na. Man nga jox joxe ak wax ci jumtukaay bi.","file.rate":"⭐ Joxe","file.comment":"💬 Wax",
- "help.eyebrow":"Jot ndimbal","help.title":"Gis kenn bu baax","help.notice":"Wone barab bi soo bëggee la, te dafay laaj sa ndigal. Waxtu yi dafay jóge ci OpenStreetMap te man nañu baaxul.",
- "help.locate":"Wone ma","help.pharm":"Farmasi yu jege","help.doctor":"Dotoom yu jege","help.hospital":"Lopitaal / gaawaay","help.service":"Seet ci dëkk walla adres",
- "help.pharm1":"Farmasi","help.doctor1":"Dotoom / centre de santé","help.hospital1":"Lopitaal / gaawaay","help.search":"Seet ci kart","help.emergency":"Nimero gaawaay","help.country":"Réew",
- "zone.head":"Bopp","zone.neck":"Baax","zone.chest":"Xol","zone.belly":"Biir","zone.back":"Digg","zone.arm":"Loxo","zone.leg":"Tànk","zone.other":"Weneen",
- "footer.legal":"Misaal bu xam-xam. Medical Traveler du jumtukaay wér-gi-yaram. War nañu seet xam-xam bi ak tekki yi balaa séddoo.",
- "sec.douleur":"Metti","sec.fievre":"Tàngoor ak infeksyon","sec.digestion":"Digestion","sec.respiration":"Pumpl","sec.coeur":"Xol ak yoon","sec.neuro":"Nervo","sec.grossesse":"Grossesse ak gynéco","sec.antecedents":"Xam-xam bu jaar","sec.allergies":"Allergie","sec.medicaments":"Garab","sec.mode":"Nekkin","sec.urgences":"Gaawaay ak kaaraange",
- "q.douleur.zone":"Fan la metti?","q.douleur.duree":"Ba léegi?","q.douleur.intensite":"Metti 0 ba 10","q.douleur.type":"Xeet metti","q.douleur.irradiation":"Metti bi dafay tas?","q.douleur.aggrave":"Lan la gën a metti?","q.douleur.soulage":"Lan la wàññi metti?","q.douleur.evol":"Yoon bi",
- "q.fievre.temp":"Tàngoor bi ñu natt (°C)","q.fievre.duree":"Ba léegi?","q.fievre.frissons":"Séy?","q.fievre.sueurs":"Tàll?","q.fievre.toux":"Tux?","q.fievre.gorge":"Metti ci baax?","q.fievre.courbatures":"Metti ci yaram?","q.fievre.voyage":"Wàññi sax?",
- "q.digestion.nausee":"Xel mu jaar?","q.digestion.vomi":"Wàcc?","q.digestion.diarrhee":"Diarrhée?","q.digestion.constip":"Constipation?","q.digestion.ballon":"Biir buy tàng?","q.digestion.douleur":"Metti ci biir?","q.digestion.appetit":"Appétit?","q.digestion.poids":"Wàññi diis?","q.digestion.sang":"Deret ci biir?",
- "q.respiration.essouff":"Jafe-jafe ci pumpl?","q.respiration.toux":"Tux?","q.respiration.sifflement":"Sifflement?","q.respiration.douleur":"Metti ci xol?","q.respiration.expectoration":"Expectoration?","q.respiration.tabac":"Tabac?","q.respiration.duree":"Ba léegi?",
- "q.coeur.douleur":"Metti ci xol?","q.coeur.palpitations":"Tëx?","q.coeur.malaise":"Ñàkk xel?","q.coeur.jambes":"Tànk buy tàng?","q.coeur.essouff":"Jafe-jafe ci pumpl ci liggéey?","q.coeur.tension":"Tension artérielle?","q.coeur.antec":"Xam-xam bu xol?",
- "q.neuro.cephalee":"Metti ci bopp?","q.neuro.vertige":"Jaxase xel?","q.neuro.faiblesse":"Nàqu ci benn wàll?","q.neuro.parole":"Jafe-jafe ci wax?","q.neuro.sensib":"Wàññi ci mën?","q.neuro.vision":"Wàññi ci gis?","q.neuro.convuls":"Tànk?","q.neuro.mem":"Xam-xam / jaxase xel?",
- "q.grossesse.enceinte":"Ndax dangay grossesse?","q.grossesse.allait":"Ndax dangay naan?","q.grossesse.regles":"Règles?","q.grossesse.douleur":"Metti ci pelvien?","q.grossesse.perte":"Perte?","q.grossesse.contraception":"Contraception?","q.grossesse.anteced":"Xam-xam bu gynéco?",
- "q.antecedents.diabete":"Diabète?","q.antecedents.hypertension":"Tension?","q.antecedents.asthme":"Asthme?","q.antecedents.cardio":"Maladie bu xol?","q.antecedents.cancer":"Cancer?","q.antecedents.chirurgie":"Chirurgie?","q.antecedents.famille":"Maladie bu familia?","q.antecedents.autre":"Maladie chronique?",
- "q.allergies.medic":"Allergie ci garab?","q.allergies.alim":"Allergie ci lekk?","q.allergies.autre":"Allergie bu weneen?","q.allergies.reaction":"Xeet réaction?",
- "q.medicaments.actuel":"Garab yi nga naan?","q.medicaments.dose":"Dose?","q.medicaments.duree":"Ba léegi?","q.medicaments.automed":"Automédication?","q.medicaments.plantes":"Garab / complément?","q.medicaments.effet":"Effet secondaire?","q.medicaments.observance":"Observance?",
- "q.mode.tabac":"Tabac?","q.mode.alcool":"Alcool?","q.mode.activite":"Liggéey ci yaram?","q.mode.sommeil":"Nëbb?","q.mode.stress":"Stress?","q.mode.alim":"Lekk?",
- "q.urgences.danger":"Ndax dangay ci gaawaay?","q.urgences.suicide":"Xalaat ci bopp?","q.urgences.violence":"Vurugu?","q.urgences.isolement":"Jeng?","q.urgences.logement":"Kër?","q.urgences.aide":"Ndimbal sosial?"
+pt:{
+ /* PLACEHOLDER PT-BR : base minimale, à faire relire par un locuteur natif. */
+ tagline:"Saúde e bem-estar, no seu idioma",
+ "tab.home":"Início","tab.phrase":"Frases para o médico","tab.translate":"Traduzir","tab.mtc":"MTC","tab.file":"PDF","tab.help":"Ajuda & emergências",
+ "home.eyebrow":"Encontre seu lugar","home.title":"Olá. Como podemos ajudar?",
+ "home.notice":"O Medical Traveler ajuda você a se comunicar sobre sua saúde, com um tradutor para profissionais de saúde. Não faz diagnóstico e não substitui um profissional.",
+ "help.netNotice":"🌐 Necessita de Internet: tradução automática, busca de farmácias/médicos, ditação por voz. Funciona sem Internet: questionários, números de emergência, conteúdo já carregado.",
+ "help.loadNotice":"⏳ A busca de profissionais de saúde pode levar de alguns segundos a 2-3 minutos em áreas mal cobertas. Autorize a geolocalização (GPS) para um resultado mais rápido e preciso.",
+ "footer.legal":"Protótipo educativo. Medical Traveler não é um dispositivo médico."
 },
 de:{
  tagline:"Gesundheit und Wohlbefinden, in Ihrer Sprache",
@@ -756,9 +713,9 @@ ja:{
 }
 };
 
-const LANGS = ["fr","en","es","ar","ary","zh","tr","sw","wo","de","ja"];
-const LANG_NAMES = {fr:"Français",en:"English",es:"Español",ar:"العربية",ary:"الدارجة المغربية",zh:"中文",tr:"Türkçe",sw:"Kiswahili",wo:"Wolof",de:"Deutsch",ja:"日本語"};
-const VOICE = {fr:"fr-FR",en:"en-US",es:"es-ES",ar:"ar-SA",ary:"ar-MA",zh:"zh-CN",tr:"tr-TR",sw:"sw-KE",wo:"wo-SN",de:"de-DE",ja:"ja-JP"};
+const LANGS = ["fr","en","es","ar","ary","zh","tr","sw","pt","de","ja"];
+const LANG_NAMES = {fr:"Français",en:"English",es:"Español",ar:"العربية",ary:"الدارجة المغربية",zh:"中文",tr:"Türkçe",sw:"Kiswahili",pt:"Português (BR)",de:"Deutsch",ja:"日本語"};
+const VOICE = {fr:"fr-FR",en:"en-US",es:"es-ES",ar:"ar-SA",ary:"ar-MA",zh:"zh-CN",tr:"tr-TR",sw:"sw-KE",pt:"pt-BR",de:"de-DE",ja:"ja-JP"};
 
 const MTC_NS = ["Je ne sais pas",""];
 const MTC_QUESTIONS = [
@@ -1246,7 +1203,7 @@ async function translateText(text, src, dst){
   if (src === dst) return text;
   const local = localTranslate(text, src, dst);
   if (local) return local;
-  const apiLang = code => ({ary:"ar",zh:"zh-CN",en:"en",sw:"sw",wo:"wo"}[code] || code);
+  const apiLang = code => ({ary:"ar",zh:"zh-CN",en:"en",sw:"sw"}[code] || code);
   const from = apiLang(src), to = apiLang(dst);
   try {
     const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl="+encodeURIComponent(from)+"&tl="+encodeURIComponent(to)+"&dt=t&q="+encodeURIComponent(text);
@@ -1269,10 +1226,10 @@ async function translateText(text, src, dst){
 
 function localTranslate(text, src, dst){
   const P = {
-    douleur:{fr:"J'ai mal.",en:"I have pain.",es:"Tengo dolor.",ar:"أشعر بألم.",ary:"عندي وجع.",zh:"我疼。",tr:"Ağrım var.",sw:"Nina maumivu.",wo:"Metti na."},
-    fievre:{fr:"J'ai de la fièvre.",en:"I have a fever.",es:"Tengo fiebre.",ar:"لدي حمى.",ary:"عندي السخانة.",zh:"我发烧了。",tr:"Ateşim var.",sw:"Nina homa.",wo:"Am na tàngoor."},
-    respiration:{fr:"J'ai du mal à respirer.",en:"I have difficulty breathing.",es:"Tengo dificultad para respirar.",ar:"أجد صعوبة في التنفس.",ary:"كيصعب عليا نتنفس.",zh:"我呼吸困难。",tr:"Nefes almakta zorlanıyorum.",sw:"Nina shida ya kupumua.",wo:"Jafe-jafe ci sama ndox."},
-    urgence:{fr:"J'ai besoin d'aide médicale urgente.",en:"I need urgent medical help.",es:"Necesito ayuda médica urgente.",ar:"أحتاج إلى مساعدة طبية عاجلة.",ary:"محتاج مساعدة طبية مستعجلة.",zh:"我需要紧急医疗帮助。",tr:"Acil tıbbi yardıma ihtiyacım var.",sw:"Ninahitaji msaada wa matibabu wa dharura.",wo:"Soxla na ndimbal bu gaaw."}
+    douleur:{fr:"J'ai mal.",en:"I have pain.",es:"Tengo dolor.",ar:"أشعر بألم.",ary:"عندي وجع.",zh:"我疼。",tr:"Ağrım var.",sw:"Nina maumivu.",pt:"Estou com dor."},
+    fievre:{fr:"J'ai de la fièvre.",en:"I have a fever.",es:"Tengo fiebre.",ar:"لدي حمى.",ary:"عندي السخانة.",zh:"我发烧了。",tr:"Ateşim var.",sw:"Nina homa.",pt:"Estou com febre."},
+    respiration:{fr:"J'ai du mal à respirer.",en:"I have difficulty breathing.",es:"Tengo dificultad para respirar.",ar:"أجد صعوبة في التنفس.",ary:"كيصعب عليا نتنفس.",zh:"我呼吸困难。",tr:"Nefes almakta zorlanıyorum.",sw:"Nina shida ya kupumua.",pt:"Estou com dificuldade para respirar."},
+    urgence:{fr:"J'ai besoin d'aide médicale urgente.",en:"I need urgent medical help.",es:"Necesito ayuda médica urgente.",ar:"أحتاج إلى مساعدة طبية عاجلة.",ary:"محتاج مساعدة طبية مستعجلة.",zh:"我需要紧急医疗帮助。",tr:"Acil tıbbi yardıma ihtiyacım var.",sw:"Ninahitaji msaada wa matibabu wa dharura.",pt:"Preciso de ajuda médica urgente."}
   };
   for (const k in P){
     if (text.trim() === P[k][src]) return P[k][dst] || text;
@@ -1296,10 +1253,7 @@ async function createPhrase(){
   if (src !== dst && srcLines.join("\n") === dstLines.join("\n")){
     $("phraseStatus").textContent = "⚠️ " + (t("tr.warning") || "Traduction en ligne indisponible. Vérifiez votre connexion.");
   }
-  if ((src === "wo" || dst === "wo") && src !== dst){
-    $("phraseStatus").textContent = ($("phraseStatus").textContent ? $("phraseStatus").textContent + " " : "") +
-      "⚠️ " + await uiTr("Traduction en wolof non garantie : faites relire.", LANG);
-  }
+
   const res = {src, dst, answers, srcLines, dstLines};
   window._lastPhrase = res;
   $("phraseResultat").innerHTML = `
@@ -1446,8 +1400,12 @@ async function showMTC(){
 }
 
 async function generateAnalyse(){
-  /* Cadre v1.3 intégré en gratuit : logique déterministe locale, aucune donnée envoyée. */
+  /* Cadre v1.3 — partie payante (pack 5 €) : logique déterministe locale, aucune donnée envoyée. */
   const tr = x => uiTr(x, LANG);
+  if (!isUnlocked()){
+    $("analyseResult").innerHTML = `<div class="result-box"><p class="notice error">${esc(await tr("L'analyse approfondie structurée (cadre v1.3) est incluse dans le pack 5 €."))}</p><a class="primary full" href="https://buy.stripe.com/REMPLACER_PAR_VOTRE_LIEN" target="_blank">${esc(await tr("Débloquer (5 €)"))}</a></div>`;
+    return;
+  }
   const m = window._lastMTC || computeMTC();
   const answers = collectPhraseAnswers();
   const urgent = isUrgent(answers) || m.fl.has("avc") || m.fl.has("thor") || m.fl.has("suic");
@@ -1536,7 +1494,7 @@ function initDictation(){
     if (dictating){ recog.stop(); return; }
     recog = new SR();
     const lang = ($("phrasePatientLang")?.value || LANG);
-    const map = {ary:"ar-MA", wo:"fr-FR"};
+    const map = {ary:"ar-MA", pt:"pt-BR", de:"de-DE", ja:"ja-JP"};
     recog.lang = map[lang] || ({fr:"fr-FR",en:"en-US",es:"es-ES",ar:"ar-SA",zh:"zh-CN",tr:"tr-TR",sw:"sw-KE"}[lang] || "en-US");
     recog.interimResults = true;
     recog.continuous = true;
@@ -1600,7 +1558,7 @@ function init(){
 }
 
 /* ===== Écran de langue, Montrer au médecin, partage, inversion ===== */
-const GATE_LANGS = [["fr","Français"],["en","English"],["es","Español"],["ar","العربية"],["ary","الدارجة المغربية"],["zh","中文"],["tr","Türkçe"],["sw","Kiswahili"],["wo","Wolof"],["de","Deutsch"],["ja","日本語"]];
+const GATE_LANGS = [["fr","Français"],["en","English"],["es","Español"],["ar","العربية"],["ary","الدارجة المغربية"],["zh","中文"],["tr","Türkçe"],["sw","Kiswahili"],["pt","Português (BR)"],["de","Deutsch"],["ja","日本語"]];
 const SHOWL = {fr:["👨‍⚕️ Montrer au médecin","📤 Partager le texte","⇅ Inverser patient / médecin"],en:["👨‍⚕️ Show to doctor","📤 Share text","⇅ Swap patient / doctor"],es:["👨‍⚕️ Mostrar al médico","📤 Compartir texto","⇅ Invertir paciente / médico"],ar:["👨‍⚕️ عرض على الطبيب","📤 مشاركة النص","⇅ تبديل المريض / الطبيب"]};
 const ALERT_TXT = {fr:"⚠️ Une réponse peut indiquer une urgence. Appelez les secours.",en:"⚠️ One answer may mean an emergency. Call emergency services.",es:"⚠️ Una respuesta puede indicar una urgencia. Llame a emergencias.",ar:"⚠️ قد تدل إحدى الإجابات على حالة طارئة. اتصل بالطوارئ."};
 const COPIED_TXT = {fr:"Texte copié.",en:"Text copied.",es:"Texto copiado.",ar:"تم نسخ النص."};
