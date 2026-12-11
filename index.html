@@ -1979,8 +1979,10 @@ document.addEventListener("click", (e)=>{
   const input = btn._kbTarget || (wrap ? wrap.querySelector("input, textarea") : null);
   if (!input) return;
   const id = btn.dataset.kb;
-  if (id === "phraseFree" || id.startsWith("phrase_")) kbLang = (["zh","ja"].includes(LANG)) ? "sys" : LANG;
-  else kbLang = kbLang || "fr";
+  if (!kbLangManual){
+    if (id === "phraseFree" || id.startsWith("phrase_")) kbLang = (["zh","ja"].includes(LANG)) ? "sys" : LANG;
+    else kbLang = kbLang || "fr";
+  }
   openKb(input);
 });
 
@@ -2085,6 +2087,12 @@ window.APP_VERSION = window.APP_VERSION || "1.0.0";
 const MTX_NAMES = {fr:"Français",en:"English",es:"Español",pt:"Português",de:"Deutsch",tr:"Türkçe",sw:"Kiswahili",ru:"Русский",ar:"العربية",fa:"فارسی",ur:"اردو",sys:"📱 System (中文 日本語 한국어…)"};
 function kbPick(l){ return (typeof KB_LAYOUTS !== "undefined" && KB_LAYOUTS[l]) ? l : "sys"; }
 kbLang = kbPick(LANG);
+/* Choix manuel de langue du clavier : mémorisé ( champ et ouverture suivantes ) */
+let kbLangManual = false;
+try {
+  const savedKbLang = localStorage.getItem("mt-kb-lang");
+  if (savedKbLang){ kbLang = kbPick(savedKbLang); kbLangManual = true; }
+} catch(e){}
 
 function kbSetMode(el){
   try {
@@ -2164,11 +2172,13 @@ document.addEventListener("input", e=>{ if (kbVisible && e.target === kbTarget) 
 
 function openKb(input){
   if (kbTarget && kbTarget !== input) kbRelease(kbTarget);
-  /* Phrase médecin : clavier = langue du patient */
-  if (input.id === "phraseFree" || (input.dataset && input.dataset.q)){
-    const pl = document.getElementById("phrasePatientLang");
-    kbLang = kbPick((pl && pl.value) || LANG);
-  } else if (!MTX_NAMES[kbLang]) kbLang = kbPick(LANG);
+  /* Phrase médecin : clavier = langue du patient — sauf si l'utilisateur a choisi sa langue */
+  if (!kbLangManual){
+    if (input.id === "phraseFree" || (input.dataset && input.dataset.q)){
+      const pl = document.getElementById("phrasePatientLang");
+      kbLang = kbPick((pl && pl.value) || LANG);
+    } else if (!MTX_NAMES[kbLang]) kbLang = kbPick(LANG);
+  }
   kbTarget = input; kbVisible = true; kbSel = kbSelFor(input);
   document.querySelectorAll(".kb-active").forEach(x=>x.classList.remove("kb-active"));
   input.classList.add("kb-active");
@@ -2220,6 +2230,8 @@ function kbPanelClick(e){
   if (b.id === "kbClose"){ closeKb(); return; }
   if (b.dataset.kl){
     kbLang = b.dataset.kl;
+    kbLangManual = true;
+    try { localStorage.setItem("mt-kb-lang", kbLang); } catch(_){}
     if (kbTarget){ kbSetMode(kbTarget); if (kbLang === "sys"){ try { kbTarget.focus({preventScroll:true}); } catch(_){} } }
     renderKb(); return;
   }
